@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>סטודיו קרן אור · הוד השרון</title>
+<meta name="description" content="סטודיו קרן אור למחול, הוד השרון – חוגים, להקות, נבחרות היפ הופ, שיעורי נשים, להקת בראשית וערכת שפת הגוף.">
+<meta name="theme-color" content="#0B0A0A">
+<meta name="color-scheme" content="dark">
+<style>
+/* VOICE: warm, calm, editorial – same system as liyatager.com
+   IDEA: a printed studio programme – numbered sections, hairlines, a timetable
+   PICTURE: hover-growing strip of programmes, real studio photos where available
+   COLOUR/TYPE: black #0B0A0A, white ink #F5F1EC, deck colours as quiet fields; Tel Aviv Brutalist
+   LAYOUT: sticky header (menu · name · register), one view per hash, full-screen menu */
+@font-face{font-family:"Tel Aviv";src:url(fonts/telaviv-light.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Tel Aviv";src:url(fonts/telaviv-regular.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Tel Aviv";src:url(fonts/telaviv-bold.woff2) format("woff2");font-weight:600 800;font-display:swap}
+:root{--bg:#0B0A0A;--ink:#F5F1EC;--muted:rgba(245,241,236,.58);--soft:#1A1817;--line:rgba(245,241,236,.85);--card:#151413;--pad:24px;--maxw:1464px;
+--sys:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--font:"Tel Aviv",-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--c1:#DBC7C1;--c2:#DEF3E3;--c3:#C8B391;--c4:#ECD7A2;--c5:#CFCCAC}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:110px}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;line-height:1.45;letter-spacing:.012em;word-spacing:.04em;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:30;background:var(--bg);padding:18px var(--pad) 0}
+.hdr-row{direction:ltr;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;max-width:var(--maxw);margin:0 auto}
+.hdr-name{font-size:46px;font-weight:400;letter-spacing:.06em;line-height:1;white-space:nowrap}
+.hdr-logo{display:block;line-height:0}
+.hdr-logo img{height:62px;width:auto}
+.hdr-side{display:flex}.hdr-side.end{justify-content:flex-end}
+.pill{height:33px;padding:0 14px;border:1px solid var(--line);border-radius:999px;display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:500;letter-spacing:.02em;transition:background .2s,color .2s;white-space:nowrap}
+.pill:hover,.pill.dark{background:var(--ink);color:var(--bg)}
+.pill.dark:hover{opacity:.85}
+.burger{width:14px;height:9px;position:relative;display:inline-block}
+.burger::before,.burger::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:currentColor;transition:transform .3s}
+.burger::before{top:0}.burger::after{bottom:0}
+body.menu-open .burger::before{transform:translateY(3.75px) rotate(45deg)}
+body.menu-open .burger::after{transform:translateY(-3.75px) rotate(-45deg)}
+.hdr-line{max-width:var(--maxw);margin:16px auto 0;height:1px;background:rgba(245,241,236,.3)}
+
+/* full-screen menu – bento of rounded tiles */
+:root{--r:22px}
+.menu{position:fixed;inset:0;z-index:25;background:var(--bg);padding:104px var(--pad) 20px;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+body.menu-open .menu{opacity:1;visibility:visible}
+body.menu-open{overflow:hidden}
+.bento{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));height:calc(100dvh - 130px);gap:12px;grid-auto-flow:dense}
+.tile{position:relative;border-radius:var(--r);overflow:hidden;background:var(--card);display:flex;flex-direction:column;justify-content:space-between;padding:20px;color:var(--ink);transform:translateY(14px);opacity:0;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .5s,box-shadow .3s}
+body.menu-open .tile{transform:none;opacity:1}
+.tile:hover{box-shadow:0 14px 34px -18px rgba(40,25,15,.45)}
+.tile.w2{grid-column:span 2}.tile.h2{grid-row:span 2}
+.tile .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s}
+.tile:hover .bg{transform:scale(1.04);filter:grayscale(.15)}
+.tile.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.15) 65%)}
+.tile.ph{color:#F5D76E}
+.tile .ttl{text-shadow:0 1px 3px rgba(0,0,0,.6),0 0 18px rgba(0,0,0,.5)}
+.tile>*{position:relative;z-index:2}
+.tile .num{font-size:11px;letter-spacing:.06em;opacity:.7}
+.tile .ttl{font-size:26px;font-weight:300;line-height:1.1}
+.tile .sub{font-size:12px;opacity:.75;margin-top:6px}
+.tile.on{outline:1.5px solid var(--ink);outline-offset:3px}
+.tile.dark{background:#000;color:var(--ink);border:1px solid rgba(245,241,236,.18)}
+.tile.cream{background:var(--card);border:1px solid rgba(245,241,236,.12)}
+.tile .logo{width:72%;align-self:center;margin:auto 0}
+.tile .pills{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:10px}
+.tile .pills a{font-size:18px;font-weight:300;padding:3px 14px;border:1px solid transparent;border-radius:999px;transition:border-color .2s}
+.tile .pills a:hover{border-color:currentColor}
+.tile .lines{list-style:none;font-size:12px;line-height:1.9;margin-top:10px}
+.tile .lines li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(245,241,236,.12)}
+.tile .lines b{font-weight:500}
+.tile .ct a{text-decoration:underline;text-underline-offset:3px}
+.tile .ct{font-size:13px;line-height:1.8}
+.tile .go{position:absolute;top:18px;left:18px;width:32px;height:32px;border-radius:50%;border:1px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:14px;opacity:.8;z-index:2}
+@media (max-width:820px){
+  .menu{padding-top:84px;padding-bottom:14px}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));height:calc(100dvh - 116px);gap:8px}
+  .tile{padding:12px 14px;border-radius:16px}.tile .ttl{font-size:18px}
+  .tile .logo{width:58%}
+  .tile.w2{grid-column:span 2}
+  .tile.w2.h2{grid-row:span 2}
+  .tile .pills a{font-size:16px;padding:2px 10px}
+  .tile .go{display:none}
+  .tile.sched{grid-column:span 2}
+}
+@media (prefers-reduced-motion:reduce){.tile{transition:none;transform:none}}
+
+main{padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right));max-width:calc(var(--maxw) + 2*var(--pad));margin:0 auto;min-height:70vh}
+.view{display:none;animation:in .45s cubic-bezier(.2,.7,.2,1)}
+.view.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view{animation:none}}
+
+/* shared type */
+.lab{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.proj{padding-top:72px}
+.kicker{font-size:14px}
+.p-title{font-size:56px;font-weight:300;letter-spacing:.02em;line-height:1.1;margin:18px 0 14px;text-wrap:balance}
+.p-sub{font-size:18px;color:var(--muted);line-height:1.6}
+.ov-text{font-size:20px;line-height:1.6;font-weight:300}
+.txt{font-size:17px;line-height:1.65;font-weight:300}
+.txt p+p{margin-top:14px}
+.row{display:grid;grid-template-columns:440px 1fr;gap:24px;margin-top:110px}
+.row>.body{max-width:1000px;justify-self:end;width:100%}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:38px}
+.meta dt{font-size:11px;color:var(--muted);letter-spacing:.04em;margin-bottom:6px}
+.meta dd{font-size:13px}
+.u{text-decoration:underline;text-underline-offset:3px}
+.more{display:inline-flex;margin-top:18px;font-size:14px}
+.more::after{content:"←";margin-inline-start:8px;transition:transform .3s}
+.more:hover::after{transform:translateX(-4px)}
+
+/* home strip – same behaviour as the portfolio home */
+.home-top{padding-top:56px;text-align:center}
+.quote{font-size:22px;font-weight:300;max-width:720px;margin:0 auto;text-wrap:balance}
+.quote-by{font-size:12px;color:var(--muted);margin-top:10px;letter-spacing:.04em}
+.strip-wrap{margin-top:40px}
+.strip{--gap:12px;display:flex;gap:var(--gap);align-items:flex-end;height:min(42vw,480px)}
+.item{flex:1 1 0;display:flex;flex-direction:column;height:100%;justify-content:flex-end;transition:flex-grow .55s cubic-bezier(.4,0,.2,1)}
+.strip:hover .item{flex-grow:.75}.strip .item:hover{flex-grow:3}
+.item .c{position:relative;height:62%;overflow:hidden;transition:height .55s cubic-bezier(.4,0,.2,1)}
+.strip .item:hover .c{height:100%}
+.item .c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.item .c .nm{position:absolute;inset:auto 0 0;padding:12px;font-size:13px;line-height:1.25}
+.item .c:has(img) .nm{color:#fff;background:linear-gradient(to top,rgba(0,0,0,.4),transparent);padding-top:28px}
+.item .t{font-size:11px;letter-spacing:.04em;height:22px;line-height:22px;white-space:nowrap;overflow:hidden;opacity:0;transition:opacity .3s}
+.strip .item:hover .t{opacity:1;transition-delay:.15s}
+.ph{background:var(--soft)}
+.ph-1{background:var(--c1)}.ph-2{background:var(--c2)}.ph-3{background:var(--c3)}.ph-4{background:var(--c4)}.ph-5{background:var(--c5)}
+
+
+/* split hero with white logo */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.sp{border-radius:var(--r);position:relative;aspect-ratio:4/5;max-height:78vh;width:100%;overflow:hidden;background:linear-gradient(160deg,#3a3230,#151313)}
+.sp .rph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sp::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.12),rgba(0,0,0,.28))}
+.sp .logo{position:absolute;left:50%;top:50%;width:min(62%,420px);transform:translate(-50%,-50%);z-index:2;filter:drop-shadow(0 2px 18px rgba(0,0,0,.25))}
+.split.one{grid-template-columns:1fr}
+.split.one .sp{aspect-ratio:1/1;width:min(100%,calc(100vh - 130px));min-width:min(100%,480px);max-height:none;margin:0 auto}
+.split.one .sp::after{display:none}
+.split.one .sp .logo{width:min(46%,460px)}
+/* capsules */
+.caps-wrap{margin-top:72px}
+.caps-head{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:12px;letter-spacing:.06em;border-bottom:1px solid var(--line);padding-bottom:14px}
+.arr{width:44px;height:30px;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;border-radius:999px;transition:background .2s,color .2s}
+.arr:hover{background:var(--ink);color:var(--bg)}
+.caps{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 0 6px;scrollbar-width:none}
+.caps::-webkit-scrollbar{display:none}
+.cap{flex:0 0 clamp(170px,17vw,240px);aspect-ratio:5/12;border-radius:999px;overflow:hidden;position:relative;scroll-snap-align:start;display:block;background:var(--soft)}
+.cap .rph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .5s}
+.cap:hover .rph{transform:scale(1.05);filter:grayscale(.2)}
+.cap.ph-1{background:var(--c1)}.cap.ph-2{background:var(--c2)}.cap.ph-3{background:var(--c3)}.cap.ph-4{background:var(--c4)}.cap.ph-5{background:var(--c5)}
+.cap:has(.rph)::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.28)}
+.cap .nm{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 14px;z-index:2;font-size:15px;letter-spacing:.06em;line-height:1.25}
+.cap .nm small{font-size:12px;opacity:.9;margin-top:6px;letter-spacing:.02em;font-weight:600}
+.cap .nm{font-weight:700;font-size:17px;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 16px rgba(0,0,0,.45)}
+.cap .nm{color:#1D1D1F}.cap:has(.rph) .nm{color:#fff}
+/* instagram */
+.ig-wrap{margin-top:110px}
+.ig{border-radius:var(--r);display:grid;grid-template-columns:1fr 1fr;margin-top:24px;background:#2A2120;padding:clamp(18px,4vw,56px);gap:0;transition:transform .5s}
+.ig:hover{transform:translateY(-3px)}
+.ig-photo{border-radius:14px;position:relative;overflow:hidden;background:linear-gradient(160deg,#3a3230,#151313);min-height:420px}
+.ig-photo .rph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ig-photo .logo{position:absolute;left:50%;bottom:28px;width:46%;transform:translateX(-50%);z-index:2}
+.ig-phone{display:flex;align-items:center;justify-content:center;padding:clamp(16px,3vw,40px)}
+.ig-phone video{height:min(620px,70vh);width:auto;aspect-ratio:886/1920;object-fit:cover;border-radius:34px;border:6px solid #000;box-shadow:0 30px 60px -25px rgba(0,0,0,.8),0 0 0 1px rgba(245,241,236,.15);background:#000}
+.ig-card{border-radius:0 14px 14px 0;background:#000;color:#F5F1EC;padding:clamp(18px,2.6vw,36px);display:flex;flex-direction:column;gap:14px;direction:ltr}
+.ig-top{display:flex;align-items:center;gap:14px}
+.ig-av{width:56px;height:56px;border-radius:50%;background:#000;border:1px solid rgba(245,241,236,.3);display:flex;align-items:center;justify-content:center;flex:none}
+.ig-av img{width:78%}
+.ig-top b{display:block;font-weight:600;font-size:15px}
+.ig-top span{font-size:12px;color:var(--muted);direction:rtl;display:block;text-align:left}
+.ig-bio{font-size:13px;line-height:1.6;direction:rtl;text-align:left}
+.ig-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ig-btns span{height:30px;border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px}
+.ig-btns span{border-color:rgba(245,241,236,.35)}.ig-btns span:first-child{background:#0095F6;border-color:#0095F6;color:#fff}
+.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:4px}
+.ig-grid>*{aspect-ratio:1;width:100%;object-fit:cover;background:var(--soft)}
+.ig-grid .rph{filter:grayscale(.15)}
+.ig-grid>.ph-1{background:var(--c1)}.ig-grid>.ph-2{background:var(--c2)}.ig-grid>.ph-3{background:var(--c3)}.ig-grid>.ph-4{background:var(--c4)}.ig-grid>.ph-5{background:var(--c5)}
+.ig-tile{display:flex;align-items:center;justify-content:center;text-align:center;background:#4a2f2b!important;color:#fff;font-size:12px;direction:rtl;letter-spacing:.04em}
+
+.back{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 16px;margin-top:28px;border:1px solid rgba(245,241,236,.35);border-radius:999px;font-size:13px;transition:background .2s,color .2s}
+.back:hover{background:var(--ink);color:var(--bg)}
+.back+.proj{padding-top:36px}
+
+/* compact schedule view – fits one screen */
+.view.compact .back{margin-top:16px}
+.view.compact .proj{padding-top:18px}
+.view.compact .p-title{font-size:40px;margin:6px 0 0}
+.view.compact .filters{margin-top:16px;gap:8px}
+.view.compact .chip{height:30px;padding:0 13px;font-size:12px}
+.view.compact .cal-legend{margin-top:14px}
+.view.compact .cal{margin-top:30px}
+.view.compact .sched-note{margin-top:10px}
+.ev.xs .t{display:none}
+.ev.xs b{font-size:11px}
+.chip.cc{border-color:var(--cc);color:var(--cc)}
+.chip.cc:hover{background:color-mix(in srgb,var(--cc) 18%,transparent)}
+.chip.cc[aria-pressed=true]{background:var(--cc);color:#1D1D1F;border-color:var(--cc);font-weight:600}
+
+/* programme rows */
+.prog-list{list-style:none;border-top:1px solid var(--line)}
+.prog-list li a{display:grid;grid-template-columns:1fr auto auto;gap:24px;align-items:baseline;padding:16px 0;border-bottom:1px solid rgba(245,241,236,.18);transition:padding .3s}
+.prog-list li a:hover{padding-inline-start:10px}
+.prog-list b{font-weight:300;font-size:24px}
+.prog-list span{font-size:13px;color:var(--muted)}
+.prog-list i{font-style:normal;font-size:14px}
+
+/* programmes page */
+.prog{margin-top:110px;display:grid;grid-template-columns:440px 1fr;gap:24px;scroll-margin-top:120px}
+.prog .body{max-width:1000px;justify-self:end;width:100%}
+.prog h2{font-size:40px;font-weight:300;line-height:1.1;margin:10px 0 10px}
+.prog .who{font-size:15px;color:var(--muted)}
+.prog .pimg{border-radius:var(--r);margin-top:24px;aspect-ratio:4/5;overflow:hidden;max-width:300px;position:relative}
+.prog .pimg img{width:100%;height:100%;object-fit:cover}
+.classes{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 24px;margin-top:28px}
+.cls{border-top:1px solid var(--line);padding-top:12px}
+.cls b{display:block;font-weight:400;font-size:17px;margin-bottom:6px}
+.cls .tm{font-size:14px;line-height:1.7}
+.cls .tm span{color:var(--muted)}
+.box{border-radius:18px;margin-top:28px;background:var(--card);padding:22px 24px;display:grid;grid-template-columns:1fr 1fr;gap:20px 32px}
+.box h4{font-size:11px;font-weight:400;color:var(--muted);letter-spacing:.04em;margin-bottom:8px}
+.box ul{list-style:none;font-size:14px;line-height:1.8}
+.box ul li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(245,241,236,.1)}
+.box ul li b{font-weight:500;white-space:nowrap}
+.box p{font-size:13px;line-height:1.6;color:var(--muted)}
+.box .full{grid-column:1/-1}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{height:44px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:500;display:inline-flex;align-items:center;transition:opacity .2s}
+.btn:hover{opacity:.82}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg);opacity:1}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:32px}
+
+/* schedule */
+.filters{display:flex;flex-direction:column;gap:14px;margin-top:40px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chips .lab{min-width:60px}
+.chip{height:34px;padding:0 15px;border:1px solid var(--line);border-radius:999px;font-size:13px;transition:background .2s,color .2s}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:36px}
+.day h3{font-size:13px;font-weight:500;padding-bottom:10px;border-bottom:1px solid var(--line);letter-spacing:.02em}
+.slot{padding:12px 0;border-bottom:1px solid rgba(245,241,236,.14)}
+.slot .tt{font-size:12px;color:var(--muted);direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.slot b{display:block;font-weight:400;font-size:15px;line-height:1.3;margin:3px 0 2px}
+.slot span{font-size:12px;color:var(--muted);display:block}
+.slot i{font-style:normal;display:inline-block;width:7px;height:7px;border-radius:50%;margin-inline-end:6px;vertical-align:1px}
+.empty{font-size:13px;color:var(--muted);padding:14px 0}
+.sched-note{font-size:12px;color:var(--muted);margin-top:22px}
+.daytabs{display:none;gap:6px;margin-top:28px}
+.daytabs button{flex:1;height:40px;border-radius:12px;border:1px solid rgba(245,241,236,.25);font-size:14px}
+.daytabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cal{margin-top:32px;--axis:52px}
+.cal-head{display:grid;grid-template-columns:var(--axis) repeat(var(--cols),minmax(0,1fr));gap:6px;padding-bottom:10px;border-bottom:1px solid rgba(245,241,236,.3)}
+.cal-head b{font-weight:500;font-size:13px;text-align:center}
+.cal-body{position:relative;display:grid;grid-template-columns:var(--axis) repeat(var(--cols),minmax(0,1fr));gap:6px;margin-top:8px}
+.cal-axis{position:relative}
+.cal-axis span{position:absolute;right:0;transform:translateY(-50%);font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.hl{position:absolute;left:0;right:var(--axis);height:1px;background:rgba(245,241,236,.1);pointer-events:none}
+.cal-col{position:relative;border-right:1px solid rgba(245,241,236,.08)}
+.ev{position:absolute;border-radius:10px;padding:6px 8px;color:#1D1D1F;text-align:right;overflow:hidden;display:flex;flex-direction:column;gap:1px;line-height:1.2;transition:transform .15s,box-shadow .15s}
+.ev:hover{transform:scale(1.02);box-shadow:0 8px 20px -8px rgba(0,0,0,.6);z-index:3}
+.ev .t{font-size:10px;opacity:.75;font-variant-numeric:tabular-nums}
+.ev b{font-size:12px;font-weight:600}
+.ev span:last-child{font-size:10.5px;opacity:.8}
+.ev.sm span:last-child{display:none}
+.cal-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:20px;font-size:12px;color:var(--muted)}
+.cal-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.sheet{position:fixed;left:50%;bottom:20px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;width:min(440px,calc(100% - 32px));background:#1A1817;border:1px solid rgba(245,241,236,.18);border-radius:20px;padding:20px 22px;z-index:40;transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility .35s;box-shadow:0 20px 50px -20px #000}
+.sheet.on{transform:translate(-50%,0);visibility:visible}
+.sheet h3{font-size:22px;font-weight:300;margin:4px 0 6px}
+.sheet p{font-size:13px;color:var(--muted);line-height:1.6}
+.sheet .btn{margin-top:14px;height:38px;padding:0 18px}
+.sheet .dot{position:absolute;top:24px;left:64px;width:12px;height:12px;border-radius:4px}
+.sheet .x{position:absolute;top:14px;left:14px;width:36px;height:36px;border-radius:50%;background:rgba(245,241,236,.1)}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 16px;margin-top:28px}
+.team.lead{grid-template-columns:repeat(3,minmax(0,1fr))}
+.team.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.pp{display:flex;flex-direction:column}
+.pp .c{border-radius:16px;position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--soft)}
+.pp .c img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .5s,transform .6s}
+.pp:hover .c img{filter:grayscale(0);transform:scale(1.02)}
+.pp .c .ini{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:300;color:rgba(245,241,236,.35)}
+.pp b{font-weight:400;font-size:16px;margin-top:10px}
+.pp span{font-size:12px;color:var(--muted)}
+
+/* letter */
+.letter{display:grid;grid-template-columns:300px 1fr;gap:56px;align-items:start}
+.letter .pic{border-radius:var(--r);position:sticky;top:130px;aspect-ratio:3/4;overflow:hidden;background:var(--c1)}
+.letter .pic img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.sign{margin-top:28px;font-size:15px}
+.sign b{display:block;font-weight:400;font-size:20px}
+
+
+/* places */
+.places{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.place{border-top:1px solid var(--line);padding-top:12px}
+.place b{display:block;font-weight:400;font-size:17px}
+.place span{font-size:13px;color:var(--muted)}
+
+/* kit */
+.decks{display:flex;gap:12px;align-items:flex-end;margin-top:28px}
+.deck{flex:1 1 0;transition:flex-grow .55s cubic-bezier(.4,0,.2,1)}
+.decks:hover .deck{flex-grow:.8}.decks .deck:hover{flex-grow:2.2}
+.deck img{width:100%;aspect-ratio:567/804;object-fit:cover;border-radius:10px}
+.deck b{display:block;font-weight:400;font-size:13px;margin-top:8px;white-space:nowrap}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:64px}
+.pair img{width:100%;border-radius:var(--r)}
+.hero-v{margin-top:64px}
+.hero-v.show{margin-top:56px}
+.hero-v video{border-radius:var(--r);width:100%;aspect-ratio:16/9;object-fit:cover;background:#1e1c1b}
+.films{display:flex;gap:20px;align-items:flex-end}
+.film{border-radius:var(--r);position:relative;flex:0 1 300px;overflow:hidden;cursor:pointer;background:#ddd}
+.film.p916{aspect-ratio:9/16}.film.p45{aspect-ratio:4/5}
+.film img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.film:hover img{transform:scale(1.03)}
+.film::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.28);z-index:1}
+.film .play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(255,255,255,.92);z-index:2;display:flex;align-items:center;justify-content:center}
+.film .play::after{content:"";border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #121214;margin-left:5px}
+.film .fl{position:absolute;left:0;right:0;top:calc(50% + 46px);text-align:center;color:#fff;font-size:13px;z-index:2}
+.fs{position:fixed;inset:0;background:#000;z-index:100;display:none;align-items:center;justify-content:center}
+.fs.on{display:flex}
+.fs video{max-height:100vh;max-width:100vw;height:100%;width:auto}
+.fs .x{position:absolute;top:24px;left:24px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:18px;z-index:2}
+
+/* links / gallery */
+.links{list-style:none;border-top:1px solid var(--line)}
+.links a{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid rgba(245,241,236,.18);font-size:20px;font-weight:300;transition:padding .3s}
+.links a::after{content:"↗";font-size:15px}
+.links a:hover{padding-inline-start:10px}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.ct{border-top:1px solid var(--line);padding-top:12px;font-size:14px;line-height:1.8}
+.ct b{display:block;font-weight:400;font-size:17px}
+.ct a{text-decoration:underline;text-underline-offset:3px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:28px 24px;margin-top:28px}
+.f{display:flex;flex-direction:column;gap:8px}
+.f.wide{grid-column:1/-1}
+.f label{font-size:11px;color:var(--muted);letter-spacing:.04em}
+.f input,.f textarea,.f select{background:transparent;border:0;border-bottom:1px solid var(--line);padding:8px 0 10px;font-size:18px;outline:none;border-radius:0;appearance:none;-webkit-appearance:none}
+.f select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23F5F1EC' stroke-width='1.3'/%3E%3C/svg%3E") no-repeat left 4px center}
+.f textarea{resize:vertical;min-height:84px}
+.f input:focus,.f textarea:focus,.f select:focus{border-bottom-width:2px;padding-bottom:9px}
+.f input[type=tel],.f input[type=email]{direction:ltr;text-align:right}
+.send{grid-column:1/-1;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.err{font-size:13px;color:#ff9a85}
+.done{grid-column:1/-1;display:none;padding:24px 0}
+.done b{display:block;font-size:30px;font-weight:300;margin-bottom:8px}
+form.sent>*:not(.done){display:none}form.sent .done{display:block}
+.rules{list-style:none;counter-reset:r}
+.rules li{counter-increment:r;display:grid;grid-template-columns:44px 1fr;padding:14px 0;border-bottom:1px solid rgba(245,241,236,.15);font-size:16px;font-weight:300;line-height:1.6}
+.rules li::before{content:"(" counter(r,decimal-leading-zero) ")";font-size:12px;color:var(--muted);padding-top:4px}
+
+.cta{margin-top:120px;border-top:1px solid var(--line);padding-top:56px;display:grid;grid-template-columns:440px 1fr;gap:24px;align-items:end}
+.cta h2{font-size:48px;font-weight:300;line-height:1.1;margin-top:10px}
+.cta .actions{justify-content:flex-end;margin:0}
+
+footer{max-width:var(--maxw);margin:120px auto 0;padding:22px var(--pad) 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px 32px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+footer nav{display:flex;gap:16px;flex-wrap:wrap}
+footer a:hover{color:var(--ink)}
+.draft{font-size:11px;color:var(--muted);margin-top:8px}
+
+/* ===== content cards: heading + text together, each on its own colour ===== */
+.row,.prog{display:block;margin-top:14px;border-radius:24px;padding:clamp(22px,3.2vw,44px);background:var(--pc,#DBC7C1);
+  --ink:#1D1D1F;--muted:rgba(29,29,31,.62);--line:rgba(29,29,31,.8);--bg:#F5F1EC;--soft:rgba(255,255,255,.4);--card:rgba(255,255,255,.42);color:var(--ink)}
+:not(.row):not(.prog)+.row,:not(.row):not(.prog)+.prog{margin-top:48px}
+.row>.lab{display:block;font-size:13px;letter-spacing:.03em;margin-bottom:14px;color:var(--muted)}
+.row>.body,.prog .body{max-width:none;justify-self:auto;width:auto}
+.prog{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px 40px;align-items:start}
+.prog>div:first-child{grid-column:1/-1;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.prog>div:first-child .lab{order:2}
+.prog h2{margin:0}
+.prog .pimg{grid-column:2;grid-row:2;margin:0;max-width:none;width:100%}
+.prog>div:first-child .pimg{display:none}
+.prog .body{grid-column:1;grid-row:2}
+.row .rules li,.row .links a,.row .prog-list li a,.row .place,.row .ct,.prog .cls,.row .cls{border-color:rgba(29,29,31,.22)}
+.row .box ul li{border-color:rgba(29,29,31,.12)}
+.row .f select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231D1D1F' stroke-width='1.3'/%3E%3C/svg%3E")}
+.row .more,.row .u{color:var(--ink)}
+.row .pp b{color:var(--ink)}
+.row .film .fl{color:#fff}
+
+
+/* tighter cards */
+.row,.prog{padding:clamp(16px,2.2vw,28px);border-radius:20px;margin-top:10px}
+.row>.lab{margin-bottom:8px;font-size:12px}
+.row .ov-text,.prog .ov-text{font-size:17px;line-height:1.45}
+.row .txt{font-size:15px;line-height:1.5}
+.row .txt p+p{margin-top:8px}
+.row .more{margin-top:10px;font-size:13px}
+.prog h2{font-size:32px}
+.prog .classes{margin-top:16px;gap:16px 20px}
+.prog .box{margin-top:16px;padding:16px 18px}
+.prog .actions{margin-top:14px}
+.row .films,.row .decks,.row .team,.row .places,.row .contact-grid{margin-top:14px}
+
+/* CTA on the stage photo */
+.cta-photo{position:relative;margin-top:14px;border-radius:24px;overflow:hidden;min-height:min(78vh,620px);display:flex;align-items:flex-end;background:#1a1716}
+.cta-photo .rph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cta-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,.1) 100%)}
+.cta-in{position:relative;z-index:2;padding:clamp(22px,4vw,48px);display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%}
+.cta-in .logo{width:min(200px,40%);margin-bottom:14px}
+.cta-in .lab{color:rgba(245,241,236,.75)}
+.cta-in h2{font-size:clamp(32px,5vw,56px);font-weight:300;line-height:1.05;margin-bottom:14px}
+.cta-in .actions{margin:0}
+.cta-in .btn.ghost{border-color:rgba(245,241,236,.7)}
+.ig{grid-template-columns:1fr!important;justify-items:center}
+.ig-wrap{margin-top:64px}
+
+/* menu legibility */
+.tile .ttl{font-weight:700}
+.tile .bg{filter:grayscale(1) brightness(.62) contrast(1.05)}
+.tile:hover .bg{filter:grayscale(.3) brightness(.75)}
+.tile.ph{border:1.5px solid rgba(255,255,255,.75)}
+.tile.ph::after{background:linear-gradient(to top,rgba(0,0,0,.9) 0%,rgba(0,0,0,.45) 40%,rgba(0,0,0,.1) 75%)}
+
+/* schedule panels – Echo-style surfaces */
+.panel{background:#1F2022;border-radius:22px;padding:16px 18px;margin-top:12px}
+.view.compact .panel .filters{margin-top:0}
+.view.compact .panel .cal{margin-top:16px}
+.cal-panel .daytabs{margin-top:0}
+.panel .chip:not(.cc){border-color:transparent;background:rgba(255,255,255,.07)}
+.panel .chip:not(.cc)[aria-pressed=true]{background:#F5F1EC;color:#0B0A0A}
+.panel .sched-note{margin-top:12px}
+.panel .cal-col{border-right-color:rgba(255,255,255,.06)}
+
+.ig-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ig-icon{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 16px 0 12px;border-radius:999px;background:linear-gradient(45deg,#F58529,#DD2A7B 50%,#8134AF);color:#fff;font-size:13px;transition:filter .2s,transform .2s}
+.ig-icon:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.ig-icon svg{flex:none}
+.ig-head{flex-wrap:wrap}
+.soc{display:flex;gap:8px;flex-wrap:wrap}
+.tt-icon{background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.tt-icon svg{filter:drop-shadow(-1.2px -1px 0 #25F4EE) drop-shadow(1.2px 1px 0 #FE2C55)}
+.soc-h{display:none}
+.fb-icon{background:#1877F2}
+@media (max-width:620px){.ig-head{flex-direction:column;align-items:stretch}.soc-h{display:inline}.soc{flex-wrap:nowrap;width:100%}.soc .ig-icon{flex:1 1 0;justify-content:center;padding:0;height:44px;min-width:0}.soc .ig-icon bdi{display:none}.soc .ig-icon svg{width:22px;height:22px}}
+
+
+/* kit text over the cards video */
+.kit-hero{position:relative;display:block;margin-top:14px;border-radius:24px;overflow:hidden;background:#1e1c1b}
+.kit-hero video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.kit-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.55) 32%,rgba(0,0,0,0) 60%)}
+.kit-in{position:absolute;inset:auto 0 0 0;z-index:2;padding:clamp(18px,3vw,36px);color:#F5F1EC}
+.kit-in .lab{color:rgba(245,241,236,.75);font-size:12px;margin-bottom:6px}
+.kit-t{font-size:clamp(17px,2vw,24px);font-weight:700;line-height:1.35;max-width:760px;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.kit-in .more{margin-top:10px;font-size:13px;color:#F5F1EC}
+
+.split.one .sp::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(0,0,0,.82) 0%,rgba(0,0,0,.35) 26%,rgba(0,0,0,0) 48%)}
+.split.one .sp .logo{top:44%}
+.hero-q{position:absolute;inset:auto 0 0 0;z-index:3;text-align:center;padding:0 22px clamp(18px,3vw,32px)}
+.hero-q .quote{font-weight:700;font-size:clamp(17px,2vw,24px);color:#F5F1EC;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.hero-q .quote-by{color:rgba(245,241,236,.8);margin-top:6px}
+.strip-wrap,.caps-wrap{margin-top:40px}
+
+/* hero photo + show reel fit one screen */
+.split.one{margin-top:12px}
+.split.one .sp{aspect-ratio:auto;width:100%;height:calc(58svh - 60px);min-height:320px;min-width:0}
+.split.one .sp .rph{object-position:50% 35%}
+.hero-v.show{margin-top:10px}
+.hero-v.show video{aspect-ratio:auto;height:calc(42svh - 70px);min-height:200px;width:100%;object-fit:cover}
+
+.split.one .sp::before{background:radial-gradient(ellipse at center,rgba(0,0,0,.55) 0%,rgba(0,0,0,.2) 60%,rgba(0,0,0,.1) 100%)}
+.hero-q{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+.hero-q .quote{font-size:clamp(20px,2.6vw,32px);line-height:1.3;max-width:520px}
+
+/* desktop: photo + show reel side by side, same height, one screen */
+@media (min-width:821px){
+  .hero-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:12px;height:calc(100svh - 120px);min-height:460px;margin-top:12px}
+  .hero-pair .split.one{margin:0;height:100%}
+  .hero-pair .split.one .sp{height:100%;min-height:0}
+  .hero-pair .split.one .sp .rph{object-position:50% 40%}
+  .hero-pair .hero-v.show{margin:0;height:100%}
+  .hero-pair .hero-v.show video{height:100%;min-height:0}
+}
+
+/* programmes capsules as a clear section */
+.caps-wrap{margin-top:48px;background:#1F2022;border-radius:24px;padding:clamp(18px,2.6vw,32px) clamp(16px,2.6vw,32px) clamp(18px,2.6vw,28px)}
+.caps-head{border-bottom:0;padding-bottom:0;align-items:flex-end}
+.caps-title h2{font-size:clamp(26px,3vw,40px);font-weight:700;line-height:1.1}
+.caps-title span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.caps-arrows{display:flex;gap:8px}
+.caps-arrows .arr{width:42px;height:42px;border:1px solid rgba(245,241,236,.3)}
+.caps{padding-top:20px}
+
+/* calendar text never overflows its block */
+.ev b,.ev span{overflow-wrap:anywhere;word-break:break-word;hyphens:auto;max-width:100%}
+.ev{min-width:0}
+.ev.n3{padding:5px 5px}
+.ev.n3 b{font-size:11px;line-height:1.15}
+.ev.n3 span:last-child{display:none}
+.ev.n4 b{font-size:10px;letter-spacing:-.01em}
+@media (max-width:820px){
+  .ev b{font-size:11px;line-height:1.15}
+  .ev span:last-child{font-size:10px}
+  .ev.n3{padding:4px}
+  .ev.n3 b{font-size:10.5px}
+  .ev.n4{padding:4px 3px}
+  .ev.n4 b{font-size:9.5px;letter-spacing:-.02em}
+  .cal{--axis:36px}
+  .cal-body,.cal-head{gap:4px}
+}
+
+.caps-scroll{position:relative}
+.caps-scroll::after{content:"";position:absolute;top:20px;bottom:6px;left:0;width:56px;pointer-events:none;background:linear-gradient(to right,#1F2022,rgba(31,32,34,0));transition:opacity .3s}
+.caps-scroll.end::after{opacity:0}
+.caps-bar{height:3px;border-radius:3px;background:rgba(245,241,236,.12);margin-top:14px;overflow:hidden}
+.caps-bar i{display:block;height:100%;width:30%;border-radius:3px;background:#F5F1EC;margin-right:0;transition:margin .15s linear}
+
+/* long text in the iOS system font (SF Pro); headings, buttons and labels stay in Tel Aviv */
+.ov-text,.txt,.txt p,.p-sub,.cls .tm,.box p,.box ul,.rules li,.steps span,.place span,.ct,.sheet p,.kit-t,.f input,.f textarea,.f select,.letter .txt,.sched-note,.done .p-sub{font-family:var(--sys);letter-spacing:0;word-spacing:0}
+.ov-text{font-weight:400}
+.row .ov-text,.prog .ov-text{font-size:16px;line-height:1.5}
+.txt,.txt p{font-weight:400}
+
+#programs{margin-top:32px}
+#programs .prog:first-child{margin-top:0}
+.subnav{margin-top:24px}
+
+/* programmes as drawers */
+.prog>.prog-head{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;text-align:right;color:inherit;cursor:pointer}
+.ph-t{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap}
+.prog-head .lab{color:var(--muted)}
+.prog-head .chev{width:36px;height:36px;border-radius:50%;background:rgba(29,29,31,.08);position:relative;flex:none;transition:transform .3s,background .2s}
+.prog-head .chev::before{content:"";position:absolute;left:50%;top:45%;width:9px;height:9px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translate(-50%,-50%) rotate(-45deg)}
+.prog.open .prog-head .chev{transform:rotate(180deg)}
+.prog-head:hover .chev{background:rgba(29,29,31,.15)}
+.prog:not(.open) .body,.prog:not(.open) .pimg{display:none}
+.prog:not(.open){padding-top:16px;padding-bottom:16px}
+.prog.open .body,.prog.open .pimg{animation:in .35s cubic-bezier(.2,.7,.2,1)}
+@media (max-width:1000px){
+  .row,.prog,.cta{grid-template-columns:1fr;gap:14px}
+  .menu-in{grid-template-columns:1fr}
+  .team,.team.five{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .places{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .letter{grid-template-columns:220px 1fr;gap:32px}
+}
+@media (max-width:820px){
+  :root{--pad:20px}
+  html{scroll-padding-top:90px}
+  .hdr{padding-top:16px}.hdr-name{font-size:24px}.hdr-logo img{height:44px}
+  .pill{height:32px;padding:0 12px}
+  .hdr-line{margin-top:18px}
+  .menu{padding-top:104px}
+  .menu li a{font-size:26px;padding:10px 0}
+  .proj{padding-top:40px}.p-title{font-size:34px}.p-sub{font-size:15px}
+  .ov-text{font-size:18px}.txt{font-size:16px}
+  .meta{grid-template-columns:1fr;gap:10px;margin-top:24px}
+  .meta div{display:flex;justify-content:space-between;gap:16px}.meta dt{margin:0}.meta dd{text-align:end}
+  .row,.prog{margin-top:8px;border-radius:16px;padding:14px 16px}
+  .row .ov-text,.prog .ov-text{font-size:15px;line-height:1.45}
+  .row .txt{font-size:14px}
+  .prog h2{font-size:24px}
+  .row>.lab{font-size:11px;margin-bottom:6px}
+  .prog{grid-template-columns:1fr}
+  .prog .pimg{display:none}
+  .prog .body{grid-column:1}
+  .home-top{padding-top:36px}.quote{font-size:19px}
+  .strip{height:auto;flex-direction:column;align-items:stretch;gap:12px}
+  .item,.strip:hover .item,.strip .item:hover{flex:none;height:auto}
+  .item .c,.strip .item:hover .c{height:auto;aspect-ratio:361/200;border-radius:6px}
+  .item .c .nm{font-size:15px;padding:30px 14px 12px}
+  .item .c:has(img) .nm{color:#fff;background:linear-gradient(to top,rgba(0,0,0,.45),transparent)}
+  .item .t{display:none}
+  .split{grid-template-columns:1fr;gap:8px;margin:16px 0 0}
+  .sp{aspect-ratio:4/5;max-height:none}
+  .split.one .sp{width:100%;min-width:0;aspect-ratio:1/1}
+  .split.one{margin-top:10px}
+  .split.one .sp{width:100%;height:calc(100svh - 56.25vw - 132px);min-height:300px;border-radius:18px}
+  .hero-v.show{margin:8px 0 0}
+  .hero-v.show video{height:auto;min-height:0;aspect-ratio:16/9;border-radius:18px}
+  .split.one .sp .logo{width:58%;top:40%}
+  .hero-q .quote{font-size:20px}
+  .hero-q .quote-by{font-size:11px}
+  .caps{margin:0;padding:16px 0 4px;gap:10px}
+  .caps-wrap{border-radius:18px;margin-top:36px;padding:16px 12px}
+  .caps-arrows .arr{width:36px;height:36px}
+  .caps .cap{flex:0 0 36%}
+  .cap .nm{font-size:13.5px;padding:0 8px}
+  .cap .nm small{font-size:10px}
+  .cap{flex-basis:42vw}
+  .ig-photo{border-radius:14px}.ig-phone video{height:auto;width:72%}
+  .ig{grid-template-columns:1fr;padding:14px}
+  .ig-photo{min-height:300px}
+  .ig-wrap{margin-top:72px}
+  .prog-list li a{grid-template-columns:1fr auto;gap:4px 12px}
+  .prog-list li a span{grid-column:1;grid-row:2}
+  .prog-list b{font-size:20px}
+  .prog h2{font-size:30px}
+  .prog .pimg{display:none}
+  .classes{grid-template-columns:1fr;gap:20px}
+  .box{grid-template-columns:1fr;padding:18px}
+  .daytabs{display:flex}
+  .view.compact .p-title{font-size:28px}
+  .view.compact .kicker{display:none}
+  .view.compact .panel .filters .chips{margin:0;padding:0}
+  .view.compact #fAud{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
+  .view.compact .filters .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--pad));padding:0 var(--pad)}
+  .view.compact .filters .chips::-webkit-scrollbar{display:none}
+  .view.compact .chip{flex:none}
+  .view.compact .chips .lab{min-width:auto;flex:none}
+  .view.compact .daytabs{margin-top:0}
+  .view.compact .panel .cal{margin-top:12px}
+  .panel{padding:12px;border-radius:18px}
+  .view.compact .daytabs button{height:34px}
+  .view.compact .cal-head{display:none}
+  .cal-legend{gap:4px 12px;font-size:11px}
+  .cal{--axis:42px;margin-top:18px}
+  .ev{padding:5px 6px;border-radius:8px}
+  .ev b{font-size:11.5px}
+  .team,.team.lead,.team.five{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .letter{grid-template-columns:1fr}
+  .letter .pic{border-radius:var(--r);position:static;max-width:240px}
+  .places,.contact-grid{grid-template-columns:1fr}
+  .decks{overflow-x:auto;scroll-snap-type:x mandatory;margin:28px calc(-1*var(--pad)) 0;padding:0 var(--pad) 6px;scrollbar-width:none}
+  .decks::-webkit-scrollbar{display:none}
+  .deck,.decks:hover .deck,.decks .deck:hover{flex:0 0 44%;scroll-snap-align:start}
+  .pair{grid-template-columns:1fr;gap:10px;margin-top:32px}
+  .hero-v{margin:40px 0 0}.hero-v video{aspect-ratio:4/5;border-radius:18px}
+  .films{overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--pad));padding:0 var(--pad);gap:12px;scrollbar-width:none}
+  .films::-webkit-scrollbar{display:none}
+  .film{flex:0 0 62%;scroll-snap-align:start}.film.p45{flex-basis:70%}
+  form{grid-template-columns:1fr;gap:22px}
+  .kit-hero{border-radius:18px}
+  .kit-hero video{aspect-ratio:4/5}
+  .cta-photo{min-height:520px;border-radius:18px}
+  .cta-in .btn{height:42px;padding:0 18px;font-size:13px}
+  .cta{margin-top:72px;padding-top:36px}.cta h2{font-size:32px}.cta .actions{justify-content:flex-start}
+  .links a{font-size:17px}
+  footer{margin-top:72px}
+}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-row">
+    <div class="hdr-side"><a class="pill dark" href="#contact">הרשמה</a></div>
+    <a href="#home" class="hdr-logo" aria-label="סטודיו קרן אור – דף הבית"><img src="img/logo-white.png" alt="קרן אור – מרכז אומנויות המחול"></a>
+    <div class="hdr-side end"><button class="pill" id="menuBtn" aria-expanded="false" aria-controls="menu"><span id="menuLbl">תפריט</span><span class="burger" aria-hidden="true"></span></button></div>
+  </div>
+  <div class="hdr-line"></div>
+</header>
+
+<nav class="menu" id="menu" aria-label="תפריט ראשי">
+  <div class="bento" id="bento"></div>
+</nav>
+
+<main id="main">
+
+<!-- ===== HOME ===== -->
+<section class="view" id="v-home" data-title="סטודיו קרן אור · הוד השרון">
+  <div class="hero-pair">
+  <div class="split one">
+    <div class="sp"><img class="rph" data-r="hero_sq.jpg" alt="רקדנית הסטודיו"><div class="hero-q"><p class="quote">״אצלנו לא רק לומדים לרקוד. לומדים להאמין בעצמנו.״</p><p class="quote-by">סטודיו למחול · הוד השרון · שנת הפעילות ה־22</p></div></div>
+  </div>
+  <div class="hero-v show"><video data-src="video/show.mp4" poster="img/k/poster_show.jpg" muted loop playsinline aria-label="מתוך מופע הסטודיו"></video></div>
+  </div>
+  <section class="caps-wrap">
+    <div class="caps-head"><div class="caps-title"><h2>המסלולים שלנו</h2><span>מגן ועד מבוגרים · בחרו מסלול</span></div></div>
+    <div class="caps-scroll"><div class="caps" id="caps"></div></div>
+    <div class="caps-bar"><i id="capsBar"></i></div>
+  </section>
+
+  <section class="row">
+    <div class="lab">על הסטודיו</div>
+    <div class="body">
+      <p class="ov-text">בית של תנועה, יצירה, מצוינות וצמיחה. כבר 22 שנה הסטודיו מלווה ילדים, ילדות, נערים, נערות, נשים וגברים, מהצעדים הראשונים בעולם המחול ועד מסלולי מצוינות, להקות ייצוגיות, קבוצות נשים ולהקת בראשית.</p>
+      <a class="more u" href="#about">המכתב של קרן והסטודיו</a>
+    </div>
+  </section>
+
+  <a class="kit-hero" href="#body">
+    <video data-src="video/02_drift.mp4" poster="img/poster_drift.jpg" muted loop playsinline aria-label="קלפי שפת הגוף"></video>
+    <div class="kit-in">
+      <div class="lab">ערכה ליצירת ריקוד</div>
+      <p class="kit-t">שפת הגוף – ערכת קלפים שכתבה קרן קליין תגר, ארגז כלים עם עשרות הנחיות לאלתור וליצירה בתנועה.</p>
+      <span class="more u">לערכה</span>
+    </div>
+  </a>
+
+  <section class="ig-wrap">
+    <div class="ig-head"><div class="lab">עקבו אחרינו<span class="soc-h"> · <bdi dir="ltr">@kerenorstudio</bdi></span></div><div class="soc"><a class="ig-icon" href="https://www.instagram.com/kerenorstudio" target="_blank" rel="noopener" aria-label="לאינסטגרם של הסטודיו"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><bdi dir="ltr">@kerenorstudio</bdi></a><a class="ig-icon tt-icon" href="https://www.tiktok.com/@kerenorstudio" target="_blank" rel="noopener" aria-label="לטיקטוק של הסטודיו"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.2 1.6 3.7 3.9 3.9v3.1c-1.4.1-2.7-.3-3.9-1.1v6.3c0 3.6-2.9 5.8-5.9 5.8-3.4 0-5.9-2.8-5.6-6.2.3-3.1 3-5.3 6.3-5v3.2c-1.5-.3-3 .6-3.2 2-.2 1.5.9 2.9 2.5 2.9 1.4 0 2.6-1 2.6-2.6V3h3.3z"/></svg><bdi dir="ltr">@kerenorstudio</bdi></a><a class="ig-icon fb-icon" href="https://www.facebook.com/kerenorstudio/" target="_blank" rel="noopener" aria-label="לפייסבוק של הסטודיו"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg><bdi dir="ltr">@kerenorstudio</bdi></a></div></div>
+    <a class="ig" href="https://www.instagram.com/kerenorstudio" target="_blank" rel="noopener" aria-label="פרופיל האינסטגרם של סטודיו קרן אור">
+      <div class="ig-phone"><video data-src="video/ig.mp4" poster="img/k/ig_profile.jpg" muted loop playsinline aria-label="פרופיל האינסטגרם של הסטודיו"></video></div>
+    </a>
+  </section>
+
+  <div class="cta-photo">
+    <img class="rph" data-r="ig_main.jpg" alt="רקדניות הסטודיו על הבמה">
+    <div class="cta-in">
+      <img class="logo" src="img/logo-white.png" alt="קרן אור – מרכז אומנויות המחול">
+      <div class="lab">שנת הפעילות 2026–2027</div>
+      <h2>בואו לרקוד איתנו</h2>
+      <div class="actions"><a class="btn" href="#contact">השארת פרטים להרשמה</a><a class="btn ghost" href="#schedule">למערכת השעות</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="view" id="v-about" data-title="על הסטודיו · קרן אור">
+  <a class="back" href="#home" data-back>→ חזרה</a>
+  <div class="proj">
+    <p class="kicker">על הסטודיו</p>
+    <h1 class="p-title">בית של תנועה, יצירה, מצוינות וצמיחה</h1>
+    <dl class="meta">
+      <div><dt>שנת פעילות</dt><dd>ה־22</dd></div>
+      <div><dt>מיקום</dt><dd>הוד השרון, ארבעה אולמות</dd></div>
+      <div><dt>למי</dt><dd>מגיל 4 ועד מבוגרים</dd></div>
+      <div><dt>ניהול</dt><dd>קרן קליין תגר, M.Ed</dd></div>
+    </dl>
+  </div>
+  <section class="row">
+    <div class="lab">מכתב מקרן</div>
+    <div class="body letter">
+      <div class="pic"><img data-r="keren_letter.jpg" alt="קרן קליין תגר"></div>
+      <div class="txt">
+        <p class="ov-text">ברוכים הבאים לשנת הפעילות ה־22 של סטודיו קרן אור.</p>
+        <p>לאורך השנים הפך הסטודיו להרבה יותר ממקום ללמוד בו מחול. זהו בית חם ומקצועי, שבו ילדים, ילדות, נערים, נערות, נשים וגברים מתפתחים באמצעות התנועה, לא רק כרקדנים, אלא גם כבני אדם.</p>
+        <p>הצוות ואני מאמינים שמחול הוא הרבה מעבר לטכניקה והישגים, הוא דרך לפתח ביטחון עצמי, התמדה, אחריות, משמעת, יצירתיות, עבודת צוות, הקשבה, כבוד לאחר ואמונה ביכולות האישיות. בכל שיעור אנחנו בשאיפה להעניק לכל תלמיד ותלמידה יחס אישי, תחושת שייכות והזדמנות אמיתית לצמוח.</p>
+        <p>במהלך השנים זכינו ללוות אלפי תלמידים ותלמידות במסעם האישי מהצעדים הראשונים בעולם המחול ועד למסלולי מצוינות, להקות ייצוגיות, קבוצות נשים ולהקת בראשית. עבור רבים מהם, הסטודיו הוא בית שני, מקום של חברויות, חוויות, אתגרים, הצלחות וזיכרונות שילוו אותם שנים רבות.</p>
+        <p>הצוות המקצועי של הסטודיו פועל מתוך אהבה גדולה למחול ומתוך מחויבות אמיתית לכל תלמיד ותלמידה. אנו שואפים לשלב בין מקצועיות ברמה הגבוהה ביותר לבין יחס אישי, ערכים וחינוך, מתוך ההבנה שלכל אחד ואחת יש קצב התפתחות ייחודי, חלומות משלו ופוטנציאל עצום.</p>
+        <p>גם השנה מחכות לנו חוויות מרגשות, שיעורים מעשירים, מופעים, פרויקטים והזדמנויות חדשות ללמוד, להתפתח וליצור. תודה על האמון שאתם נותנים בנו שנה אחר שנה.</p>
+        <div class="sign">באהבה,<b>קרן קליין תגר</b>מנהלת סטודיו קרן אור הוד השרון</div>
+      </div>
+    </div>
+  </section>
+  <section class="row">
+    <div class="lab">האולמות</div>
+    <div class="body"><div class="places" id="places"></div></div>
+  </section>
+  <div class="cta">
+    <div><div class="lab">הכירו את הצוות</div><h2>המורים והמורות</h2></div>
+    <div class="actions"><a class="btn" href="#team">לצוות הסטודיו</a></div>
+  </div>
+</section>
+
+<!-- ===== PROGRAMS ===== -->
+<section class="view" id="v-programs" data-title="חוגים ומסלולים · קרן אור">
+  <a class="back" href="#home" data-back>→ חזרה</a>
+  <div class="proj">
+    <p class="kicker">שנת הפעילות 2026–2027</p>
+    <h1 class="p-title">חוגים ומסלולים</h1>
+    <p class="p-sub">מגיל 4 ועד מבוגרים: חוגים, להקות, נבחרות, שיעורי נשים ולהקת בראשית.</p>
+  </div>
+  <div id="programs"></div>
+</section>
+
+<!-- ===== SCHEDULE ===== -->
+<section class="view compact" id="v-schedule" data-title="מערכת שעות · קרן אור">
+  <a class="back" href="#home" data-back>→ חזרה</a>
+  <div class="proj">
+    <p class="kicker">שנת הפעילות 2026–2027</p>
+    <h1 class="p-title">מערכת שעות</h1>
+  </div>
+  <div class="panel">
+  <div class="filters">
+    <div class="chips" id="fBranch" role="group" aria-label="אולם"><span class="lab">אולם</span></div>
+    <div class="chips" id="fAud" role="group" aria-label="מסלול"><span class="lab">מסלול</span></div>
+  </div>
+  </div>
+  <div class="panel cal-panel">
+  <div class="daytabs" id="dayTabs" role="tablist" aria-label="יום"></div>
+  <div class="cal" id="cal"></div>
+  <p class="sched-note">ייתכנו שינויים במהלך השנה. פתיחת קבוצה מותנית במספר נרשמים מינימלי.</p>
+  </div>
+  <div class="sheet" id="sheet" role="dialog" aria-live="polite"></div>
+</section>
+
+<!-- ===== TEAM ===== -->
+<section class="view" id="v-team" data-title="צוות הסטודיו · קרן אור">
+  <a class="back" href="#home" data-back>→ חזרה</a>
+  <div class="proj">
+    <p class="kicker">2026–2027</p>
+    <h1 class="p-title">צוות הסטודיו</h1>
+  </div>
+  <section class="row"><div class="lab">הנהלה</div><div class="body"><div class="team lead" id="tLead"></div></div></section>
+  <section class="row"><div class="lab">צוות להקות ונבחרות</div><div class="body"><div class="team five" id="tTroupe"></div></div></section>
+  <section class="row"><div class="lab">צוות חוגים</div><div class="body"><div class="team" id="tClass"></div></div></section>
+</section>
+
+<!-- ===== LIBA ===== -->
+<section class="view" id="v-liba" data-title="ליבה · מתחם וולנס">
+  <a class="back" href="#home" data-back>→ חזרה</a>
+  <div class="proj">
+    <p class="kicker">חדש · אולם השקמים</p>
+    <h1 class="p-title">ליבה – מתחם וולנס</h1>
+    <p class="p-sub">תנועה, כושר ואורח חיים · Movement • Fitness • Wellbeing</p>
+    <dl class="meta">
+      <div><dt>אימונים וכושר</dt><dd>אימוני כוח · חיטוב וכושר · פילאטיס · יוגה</dd></div>
+      <div><dt>מחול ותנועה</dt><dd>מחול מודרני · Dance Me Free · אקסטטיק דאנס · ליין דאנס</dd></div>
+      <div><dt>תזונה ואורח חיים</dt><dd>מפגשי תזונה · ליווי מקצועי · סדנאות והרצאות</dd></div>
+      <div><dt>Wellbeing</dt><dd>סאונד הילינג · ערבי ריקוד · ערבי שירה · אירועים מיוחדים</dd></div>
+    </dl>
+  </div>
+  <section class="row">
+    <div class="lab">המקום</div>
+    <div class="body"><p class="ov-text">אולם השקמים החדש, רחוב השקמים 31, הוד השרון.</p></div>
+  </section>
+  <section class="row" id="nutrition">
+    <div class="lab">תזונת ליבה</div>
+    <div class="body txt">
+      <p class="ov-text">ליווי תזונתי אישי · שינוי הרגלים · אורח חיים בריא</p>
+      <p>תזונה היא הרבה יותר ממה שמונח בצלחת. היא משפיעה על האנרגיה, מצב הרוח, הביטחון העצמי, יכולת הריכוז, איכות השינה, ההתמדה ואיכות החיים. המטרה היא לא רק לשנות את התפריט, אלא לבנות בסיס לאורח חיים בריא, להרגלים נכונים ולמערכות יחסים טובות יותר עם הקרובים, הגוף והאוכל.</p>
+      <p><b>מתאים במיוחד עבור:</b> נערות המעוניינות לפתח הרגלי אכילה בריאים · אמהות המבקשות ללוות את בתן בדרך רגישה ומעצימה · אמהות ובנות המעוניינות לחזק את הקשר ביניהן · נשים המעוניינות בשינוי הרגלים ושיפור איכות החיים · נשים בגיל המעבר.</p>
+      <p><b>קצת עליי:</b> בעלת תואר שני בקידום בריאות, מורה למחול, מנחת קבוצות (מכון אדלר), מאמנת תזונה (NCS), מלווה תהליכי שינוי הרגלים בגישת CBT, ובעלת ומנהלת סטודיו קרן אור למחול מאז 2005. הליווי מתקיים בקליניקה, ומותאם אישית לכל נערה או אישה.</p>
+      <p>— קרן קליין תגר, M.Ed</p>
+      <div class="actions"><a class="btn" href="https://wa.me/972544998495" target="_blank" rel="noopener">לפגישת ייעוץ · 054-4998495</a><a class="btn ghost" href="https://www.instagram.com/kerenkleintager" target="_blank" rel="noopener">@kerenkleintager</a></div>
+    </div>
+  </section>
+</section>
+
+<!-- ===== BODY KIT ===== -->
+<section class="view" id="v-body" data-title="שפת הגוף · קרן אור">
+  <a class="back" href="#home" data-back>→ חזרה</a>
+  <div class="proj">
+    <p class="kicker">ערכה ליצירת ריקוד</p>
+    <h1 class="p-title">שפת הגוף</h1>
+    <p class="p-sub">ערכה ליצירת תנועה וריקוד</p>
+    <dl class="meta">
+      <div><dt>בערכה</dt><dd>ארבע חפיסות קלפים וחוברת עבודה</dd></div>
+      <div><dt>כתבה</dt><dd>קרן קליין תגר</dd></div>
+      <div><dt>למי</dt><dd>רקדניות/ים, יוצרים, מורים ומנחי סדנאות</dd></div>
+      <div><dt>גם כמתנה</dt><dd>בת מצווה, ימי הולדת, סיומי שנה</dd></div>
+    </dl>
+  </div>
+  <div class="hero-v"><video data-src="video/03_unbox.mp4" poster="img/poster_unbox.jpg" muted loop playsinline style="aspect-ratio:16/9" aria-label="פתיחת הקופסה"></video></div>
+  <section class="row">
+    <div class="lab">על הערכה</div>
+    <div class="body">
+      <p class="ov-text">ערכת הקלפים משמשת כארגז כלים עם עשרות הנחיות לאלתור ויצירה בתנועה וריקוד. את הערכה כתבה קרן קליין תגר, שליקטה הנחיות מתוך ארגז הכלים שעבדה איתו במהלך שנות הוראת מחול וקומפוזיציה.</p>
+    </div>
+  </section>
+  <section class="row">
+    <div class="lab">מה בקופסה</div>
+    <div class="body">
+      <p class="txt">ארבע חפיסות קלפים המשמשות לשכבות עבודה, חוברת התומכת בתהליך יצירת ריקוד לפי שלבים, תנועתיים ומנטליים, ועשרות איורים המהווים השראה לתנועתיות צורנית.</p>
+      <div class="decks">
+        <div class="deck"><img src="img/back_move.jpg" alt="" loading="lazy"><b>תנועה · הגוף ככלי</b></div>
+        <div class="deck"><img src="img/back_mean.jpg" alt="" loading="lazy"><b>משמעות · כוונה ואיכות</b></div>
+        <div class="deck"><img src="img/back_insp.jpg" alt="" loading="lazy"><b>השראה · דימוי וביטוי</b></div>
+        <div class="deck"><img src="img/back_struct.jpg" alt="" loading="lazy"><b>מבנה · כלים ומרחב</b></div>
+        <div class="deck"><img src="img/back_self.jpg" alt="" loading="lazy"><b>רגע אישי · חיבור פנימי</b></div>
+      </div>
+    </div>
+  </section>
+  <div class="pair"><img src="img/photo_stack.jpg" alt="ערכות שפת הגוף" loading="lazy"><img src="img/k/kit.jpg" alt="הערכה פתוחה עם הקלפים והחוברת" loading="lazy" style="aspect-ratio:4/3;object-fit:cover"></div>
+  <section class="row">
+    <div class="lab">הערכה בתנועה</div>
+    <div class="body"><div class="films">
+      <div class="film p45" data-v="video/01_fan.mp4"><img src="img/poster_fan.jpg" alt="" loading="lazy"><span class="play"></span><span class="fl">כל החפיסה</span></div>
+      <div class="film p45" data-v="video/04_flip.mp4"><img src="img/poster_flip.jpg" alt="" loading="lazy"><span class="play"></span><span class="fl">הקטגוריות</span></div>
+      <div class="film p916" data-v="video/kit_real.mp4"><img src="img/k/poster_kit.jpg" alt="" loading="lazy"><span class="play"></span><span class="fl">הערכה במציאות</span></div><div class="film p916" data-v="video/03_unbox.mp4"><img src="img/poster_unbox.jpg" alt="" loading="lazy"><span class="play"></span><span class="fl">פתיחת הקופסה</span></div>
+    </div></div>
+  </section>
+  <div class="cta">
+    <div><div class="lab">הזמנת ערכה או סדנה</div><h2>רוצים ערכה או סדנת ״שפת הגוף״?</h2></div>
+    <div class="actions"><a class="btn" href="#contact" data-interest="ערכת שפת הגוף">השארת פרטים</a></div>
+  </div>
+</section>
+
+<!-- ===== MEDIA ===== -->
+<section class="view" id="v-media" data-title="תמונות ווידאו · קרן אור">
+  <a class="back" href="#home" data-back>→ חזרה</a>
+  <div class="proj"><p class="kicker">מהבמה</p><h1 class="p-title">תמונות ווידאו</h1></div>
+  <section class="row"><div class="lab">מופעים</div><div class="body"><ul class="links" id="mediaLinks"></ul></div></section>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="view" id="v-contact" data-title="צרו קשר והרשמה · קרן אור">
+  <a class="back" href="#home" data-back>→ חזרה</a>
+  <div class="proj">
+    <p class="kicker">צרו קשר</p>
+    <h1 class="p-title">השארת פרטים להרשמה</h1>
+    <p class="p-sub">השאירו פרטים ונחזור אליכם, או הירשמו ישירות במערכת ההרשמה בעמוד המסלול.</p>
+  </div>
+  <section class="row">
+    <div class="lab">טופס</div>
+    <div class="body">
+      <form id="form" novalidate>
+        <div class="f"><label for="f-name">שם מלא</label><input id="f-name" name="name" autocomplete="name"></div>
+        <div class="f"><label for="f-phone">טלפון</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+        <div class="f"><label for="f-dancer">שם הרוקד/ת וגיל או כיתה (לא חובה)</label><input id="f-dancer" name="dancer"></div>
+        <div class="f"><label for="f-email">אימייל (לא חובה)</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+        <div class="f wide"><label for="f-int">מה מעניין אתכם?</label><select id="f-int" name="interest"></select></div>
+        <div class="f wide"><label for="f-msg">הודעה (לא חובה)</label><textarea id="f-msg" name="message"></textarea></div>
+        <div class="send"><button class="btn" type="submit">שליחה</button><span class="err" id="err" role="alert"></span></div>
+        <div class="done" aria-live="polite"><b>תודה!</b><span class="p-sub">קיבלנו את הפרטים, והמשרד יחזור אליכם בקרוב.</span></div>
+      </form>
+    </div>
+  </section>
+  <section class="row">
+    <div class="lab">המשרד</div>
+    <div class="body"><div class="contact-grid">
+      <div class="ct"><b>הרשמה ומשרד</b>איילת בר-גיל · <a href="https://wa.link/p7kfci" target="_blank" rel="noopener">054-5305232</a><br>יעל טולדנו · <a href="https://wa.link/c87tpp" target="_blank" rel="noopener">054-4226682</a></div>
+      <div class="ct"><b>מייל משרד</b><a href="mailto:officekostudio@gmail.com">officekostudio@gmail.com</a></div>
+      <div class="ct"><b>מנהלת הסטודיו</b>קרן קליין תגר · <a href="https://wa.me/972544998495" target="_blank" rel="noopener">054-4998495</a></div>
+    </div></div>
+  </section>
+  <section class="row"><div class="lab">האולמות</div><div class="body"><div class="places" id="places2"></div></div></section>
+  <section class="row">
+    <div class="lab">ברשתות</div>
+    <div class="body"><ul class="links">
+      <li><a href="https://www.instagram.com/kerenorstudio" target="_blank" rel="noopener">Instagram · @kerenorstudio</a></li>
+      <li><a href="https://www.facebook.com/kerenorstudio/" target="_blank" rel="noopener">Facebook</a></li>
+      <li><a href="https://www.tiktok.com/@kerenorstudio" target="_blank" rel="noopener">TikTok</a></li>
+    </ul></div>
+  </section>
+</section>
+
+<!-- ===== RULES ===== -->
+<section class="view" id="v-rules" data-title="תקנון ונהלים · קרן אור">
+  <a class="back" href="#home" data-back>→ חזרה</a>
+  <div class="proj"><p class="kicker">לפני ההרשמה</p><h1 class="p-title">תקנון ונהלים</h1></div>
+  <section class="row">
+    <div class="lab">עיקרי התקנון</div>
+    <div class="body">
+      <ol class="rules" id="rules"></ol>
+      <a class="more u" href="https://docs.google.com/document/d/1FRfGK49smRBzWlQ-eMyAlutxDDU9Z35M/edit?usp=sharing" target="_blank" rel="noopener">לתקנון המלא</a>
+    </div>
+  </section>
+</section>
+
+</main>
+
+<footer>
+  <span>© 2026 סטודיו קרן אור למחול · הוד השרון</span>
+  <nav id="footNav"></nav>
+  <span>עיצוב: <a class="u" href="https://liyatager.com" target="_blank" rel="noopener">Liya Tager</a></span>
+</footer>
+
+<div class="fs" id="fs"><button class="x" aria-label="סגירה">✕</button><video controls playsinline></video></div>
+
+<script>
+{
+/* ===== where the lead form goes =====
+   LEAD_EMAIL: inbox for the form, via formsubmit.co (its first submission sends a one-time activation email).
+   Empty = demo mode: the form shows the thank-you message without sending. */
+const LEAD_EMAIL = "";
+
+const CANVA = "img/k/";
+const REG = { kids: "https://cmptweb.com/Ts_Fml_Login.aspx?cid=6462486", begin: "https://cmptweb.com/Ts_Fml_Login.aspx?cid=6467289",
+  troupes: "https://cmptweb.com/Ts_Fml_Login.aspx?cid=6462818", modern: "https://cmptweb.com/Ts_Fml_Login.aspx?cid=6466843", women: "https://cmptweb.com/Ts_Fml_Login.aspx?cid=6465961" };
+
+const PAGES = [["home","דף הבית"],["programs","חוגים ומסלולים"],["schedule","מערכת שעות"],["team","צוות"],["about","על הסטודיו"],["liba","ליבה · מתחם וולנס"],["body","ערכת שפת הגוף"],["media","תמונות ווידאו"],["contact","צרו קשר והרשמה"],["rules","תקנון ונהלים"]];
+
+const BRANCHES = {
+  r: { n: "הראשונים", a: "פדויים 18" },
+  y: { n: "הירוק", a: "אולם אריאל שרון, עזר ויצמן 1" },
+  b: { n: "בגין 1201", a: "גולדה מאיר 13" },
+  s: { n: "השקמים · ליבה", a: "השקמים 31" }
+};
+const AUD = { gan: ["גנים", "#F2D98B"], kids: ["חוגים א׳–ז׳", "#9FDDB8"], troupe: ["להקות", "#F2A9BC"], hh: ["נבחרות היפ הופ", "#9CC4F2"], women: ["נשים ובוגרים", "#C8B4F0"] };
+
+/* the week – from the studio's 2026–27 pages */
+const S = [
+ // Sunday
+ [0,"16:00","17:00","בלט קלאסי","להקה צעירה","ענבר שורוק","r","troupe"],
+ [0,"17:00","18:15","בלט קלאסי","להקת אנסמבל","ענבר שורוק","r","troupe"],
+ [0,"18:15","19:45","בלט קלאסי","להקה ייצוגית","ענבר שורוק","r","troupe"],
+ [0,"17:15","18:15","מודרני וג׳אז","להקה צעירה","עידן טננבוים","r","troupe"],
+ [0,"18:15","19:30","מודרני וג׳אז","להקת אנסמבל","עידן טננבוים","r","troupe"],
+ [0,"19:45","21:15","מודרני וג׳אז","להקה ייצוגית","עידן טננבוים","r","troupe"],
+ [0,"16:15","17:15","היפ הופ","כיתות ג׳–ד׳","שירה מזרחי","y","kids"],
+ [0,"17:15","18:00","היפ הופ","קבוצת גן","שירה מזרחי","y","gan"],
+ [0,"18:00","19:00","היפ הופ","כיתות א׳–ב׳","שירה מזרחי","y","kids"],
+ [0,"19:00","20:00","היפ הופ","כיתות ה׳–ז׳","שירה מזרחי","y","kids"],
+ [0,"16:00","17:00","אקרודאנס","כיתות א׳–ב׳ חדשות","תהל דיין","b","kids"],
+ [0,"17:00","18:00","אקרודאנס","כיתות ב׳–ג׳ ממשיכות","תהל דיין","b","kids"],
+ [0,"18:00","19:00","אקרודאנס","כיתות ד׳–ה׳","תהל דיין","b","kids"],
+ [0,"19:00","20:00","חיזוק וחיטוב לנשים","","תהל דיין","b","women"],
+ // Monday
+ [1,"16:00","17:00","נבחרת היפ הופ 1","כיתות ד׳–ה׳","עומרי משה","r","hh"],
+ [1,"17:00","18:15","נבחרת היפ הופ 2","כיתות ו׳–ז׳","עומרי משה","r","hh"],
+ [1,"18:15","19:45","נבחרת היפ הופ 3","כיתות ח׳–י״ב","עומרי משה","r","hh"],
+ [1,"20:00","21:00","Dance & Strong","ריקוד וחיטוב לנשים","","r","women"],
+ [1,"16:15","17:15","אקרו־ג׳אז","כיתות ג׳–ד׳","נגה אורן","y","kids"],
+ [1,"17:15","18:00","יסודות מחול","קבוצת גן","נגה אורן","y","gan"],
+ [1,"18:00","19:00","אקרו־ג׳אז","כיתות א׳–ב׳","נגה אורן","y","kids"],
+ [1,"19:00","20:00","אקרו־ג׳אז","כיתות ה׳–ז׳","נגה אורן","y","kids"],
+ // Tuesday
+ [2,"19:00","20:30","מחול מודרני לנשים","","קרן קליין תגר","r","women"],
+ [2,"20:30","22:40","להקת בראשית","מחול ישראלי ופולקלור, 30+","קרן קליין תגר","r","women"],
+ // Wednesday
+ [3,"16:00","17:00","מחול מודרני תחרותי","להקה צעירה","שקד רחום","r","troupe"],
+ [3,"17:00","18:15","מחול מודרני תחרותי","להקת אנסמבל","שקד רחום","r","troupe"],
+ [3,"18:15","19:45","מחול מודרני תחרותי","להקה ייצוגית","שקד רחום","r","troupe"],
+ [3,"16:00","17:00","פוינט","להקת אנסמבל","ענבר שורוק","r","troupe"],
+ [3,"17:00","18:00","פוינט","להקה ייצוגית","ענבר שורוק","r","troupe"],
+ [3,"18:00","19:00","קלאסי ואריאציה","סולו, דואט, טריו","ענבר שורוק","r","troupe"],
+ [3,"19:45","21:45","הרכב יצירתי תחרותי","סולו, דואט, טריו מודרני","שקד רחום","r","troupe"],
+ [3,"20:00","21:00","פילאטיס נשים","","","r","women"],
+ [3,"16:15","17:15","היפ הופ","כיתות ג׳–ד׳","נועה פליישון","y","kids"],
+ [3,"17:15","18:00","היפ הופ","קבוצת גן","נועה פליישון","y","gan"],
+ [3,"18:00","19:00","היפ הופ","כיתות א׳–ב׳","נועה פליישון","y","kids"],
+ [3,"19:00","20:00","היפ הופ","כיתות ה׳–ז׳","נועה פליישון","y","kids"],
+ // Thursday
+ [4,"16:30","17:30","נבחרת היפ הופ 1","כיתות ד׳–ה׳","לירון אפרתי","r","hh"],
+ [4,"17:30","18:45","נבחרת היפ הופ 2","כיתות ו׳–ז׳","לירון אפרתי","r","hh"],
+ [4,"18:45","20:15","נבחרת היפ הופ 3","כיתות ח׳–י״ב","לירון אפרתי","r","hh"],
+ [4,"20:15","21:30","היפ הופ נשים","","לירון אפרתי","r","women"],
+ [4,"19:00","20:15","אקרודאנס 1","כיתות ה׳–ז׳ · להקות ונבחרות","עידן טננבוים","r","troupe"],
+ [4,"20:15","21:30","אקרודאנס 2","כיתות ח׳–י״ב · להקות ונבחרות","עידן טננבוים","r","troupe"]
+];
+const DAYS = ["ראשון","שני","שלישי","רביעי","חמישי"];
+
+const FEES = "שבוע ניסיון בהרשמה מראש בלבד – 40 ₪, ויהווה חלק מדמי ההרשמה. דמי רישום שנתי – 150 ₪ (כולל ביטוח, אקו״ם, חולצה, תלבושות). דמי הרישום אינם מוחזרים בעת ביטול בכל שלב של השנה.";
+const DRESS_HH = "חולצת סטודיו שחורה, מכנס שחור נוח לריקוד, נעלי ספורט לבנות, שיער אסוף ומתוח לקוקו.";
+const DRESS_BASIC = "בגד גוף שחור, טייץ שחור קצר או ארוך, יחפות, שיער אסוף ומתוח לקוקו.";
+const DRESS_BALLET = "בגד בלט שחור עם כתפיות, גרביון לבן מפוצל בכף הרגל, נעלי בלט ורודות, שיער אסוף לגולגול.";
+const DRESS_MODERN = "בגד בלט שחור עם כתפיות, גרביון לבן מפוצל בכף הרגל, יחפות, שיער אסוף לגולגול.";
+
+const PROGRAMS = [
+ { id:"gan", t:"קבוצות גן", who:"גיל 4+", ph:4, img:"gan.jpg", text:"היכרות ראשונה עם עולם המחול: היפ הופ ויסודות מחול, באולם הירוק.",
+   cls:[["היפ הופ גן",["ראשון 17:15–18:00 · שירה מזרחי","רביעי 17:15–18:00 · נועה פליישון"]],["יסודות מחול גן",["שני 17:15–18:00 · נגה אורן"]]],
+   price:[["שיעור אחד בשבוע (45 דק׳)","260 ₪"],["שני שיעורים בשבוע","380 ₪"],["שלושה שיעורים בשבוע","582 ₪"]], fees:FEES,
+   dress:"היפ הופ: "+DRESS_HH+" יסודות מחול: "+DRESS_BASIC, reg:[["להרשמה",REG.kids]] },
+ { id:"kids", t:"חוגים א׳–ז׳", who:"כיתות א׳–ז׳", ph:2, img:"kids.jpg", text:"היפ הופ, אקרו־ג׳אז ואקרודאנס לפי שכבות גיל, באולם הירוק ובאולם בגין 1201. רקדניות מתאימות יוכלו להשתלב בהמשך בלהקה צעירה, בלהקת אנסמבל או בנבחרת היפ הופ, בהתאם לגיל, לרמה ולהתאמה המקצועית.",
+   cls:[["היפ הופ",["א׳–ב׳: ראשון ורביעי 18:00–19:00","ג׳–ד׳: ראשון ורביעי 16:15–17:15","ה׳–ז׳: ראשון ורביעי 19:00–20:00","שירה מזרחי (ראשון), נועה פליישון (רביעי) · הירוק"]],
+        ["אקרו־ג׳אז",["א׳–ב׳: שני 18:00–19:00","ג׳–ד׳: שני 16:15–17:15","ה׳–ז׳: שני 19:00–20:00","נגה אורן · הירוק"]],
+        ["אקרודאנס",["א׳–ב׳ חדשות: ראשון 16:00–17:00","ב׳–ג׳ ממשיכות: ראשון 17:00–18:00","ד׳–ה׳: ראשון 18:00–19:00","תהל דיין · בגין 1201"]]],
+   price:[["שיעור אחד בשבוע (60 דק׳)","280 ₪"],["שני שיעורים בשבוע","460 ₪"],["שלושה שיעורים בשבוע","642 ₪"]], fees:FEES,
+   dress:"היפ הופ: "+DRESS_HH+" אקרו־ג׳אז ואקרודאנס: "+DRESS_BASIC, reg:[["הרשמה – הירוק",REG.kids],["הרשמה – בגין",REG.begin]] },
+ { id:"troupes", t:"להקות מודרני", who:"כיתות ה׳–י״ב · מסלול מקצועי", ph:1, img:"troupes.jpg", text:"מסלול מקצועי המשלב בלט קלאסי, מחול מודרני ואקרודאנס, באולם הראשונים. ההשתתפות בלהקות מחייבת נוכחות קבועה בכל שיעורי המסלול.",
+   cls:[["להקה צעירה · ה׳–ז׳",["ראשון: בלט קלאסי 16:00–17:00 · ענבר שורוק","ראשון: מודרני וג׳אז 17:15–18:15 · עידן טננבוים","רביעי: מודרני תחרותי 16:00–17:00 · שקד רחום","חמישי: אקרודאנס 19:00–20:15 · עידן טננבוים"]],
+        ["להקת אנסמבל · ו׳–ז׳",["ראשון: בלט קלאסי 17:00–18:15 · ענבר שורוק","ראשון: מודרני 18:15–19:30 · עידן טננבוים","רביעי: מודרני תחרותי 17:00–18:15 · שקד רחום","חמישי: אקרודאנס 19:00–20:15 · עידן טננבוים"]],
+        ["להקה ייצוגית · ח׳–י״ב",["ראשון: בלט קלאסי 18:15–19:45 · ענבר שורוק","ראשון: מודרני 19:45–21:15 · עידן טננבוים","רביעי: מודרני תחרותי 18:15–19:45 · שקד רחום","חמישי: אקרודאנס 20:15–21:30 · עידן טננבוים"]],
+        ["הרכבים תחרותיים",["סולו, דואט וטריו במחול מודרני, בלט קלאסי והיפ הופ","בהתאם להתאמה מקצועית, המלצת הצוות או אודישנים","תלבושת התחרות בתוספת תשלום"]]],
+   price:[["להקה צעירה","640 ₪"],["להקת אנסמבל","750 ₪"],["להקה ייצוגית","860 ₪"],["כל שיעור נוסף (אקרודאנס, פוינט, העשרה)","220 ₪"]],
+   fees:"לא כולל תשלום לתחרות, הסעה ותלבושת. "+FEES+" חוגים, להקות ונבחרות משתתפים במופעי הסיום, 9–10 ביולי 2027 (כרטיס לקהל 70 ₪).",
+   dress:"בלט: "+DRESS_BALLET+" מודרני: "+DRESS_MODERN+" אקרודאנס: "+DRESS_BASIC, reg:[["להרשמה",REG.troupes]] },
+ { id:"hiphop", t:"נבחרות היפ הופ", who:"כיתות ד׳–י״ב · מסלול מקצועי", ph:3, img:"hiphop.jpg", text:"מסלול מקצועי הכולל שני אימונים בשבוע באולם הראשונים, ושיעור בחירה באקרודאנס.",
+   cls:[["נבחרת 1 · ד׳–ה׳",["שני 16:00–17:00 · עומרי משה","חמישי 16:30–17:30 · לירון אפרתי"]],["נבחרת 2 · ו׳–ז׳",["שני 17:00–18:15 · עומרי משה","חמישי 17:30–18:45 · לירון אפרתי"]],
+        ["נבחרת 3 · ח׳–י״ב",["שני 18:15–19:45 · עומרי משה","חמישי 18:45–20:15 · לירון אפרתי"]],["שיעור בחירה",["אקרודאנס בימי חמישי · עידן טננבוים"]]],
+   price:[["נבחרת היפ הופ 1","560 ₪"],["נבחרת היפ הופ 2","580 ₪"],["נבחרת היפ הופ 3","580 ₪"],["כל שיעור נוסף","220 ₪"]],
+   fees:"לא כולל תשלום לתחרות, הסעה ותלבושת. "+FEES, dress:DRESS_HH, reg:[["להרשמה",REG.troupes]] },
+ { id:"women", t:"שיעורי נשים", who:"נשים בכל גיל", ph:5, img:"women.jpg", text:"מחול, חיזוק וחיטוב, פילאטיס והיפ הופ – שיעורים לנשים בערבים.",
+   cls:[["מחול מודרני לנשים",["שלישי 19:00–20:30 · קרן קליין תגר · הראשונים"]],["חיזוק וחיטוב לנשים",["ראשון 19:00–20:00 · תהל דיין · בגין 1201"]],
+        ["Dance & Strong – ריקוד וחיטוב",["שני 20:00–21:00 · הראשונים"]],["פילאטיס נשים",["רביעי 20:00–21:00 · הראשונים"]],["היפ הופ נשים",["חמישי 20:15–21:30 · לירון אפרתי · הראשונים"]]],
+   price:[["שיעור אחד בשבוע (60 דק׳)","240 ₪"],["שיעור אחד בשבוע (90 דק׳)","260 ₪"],["שיעור ניסיון בהרשמה מראש","60 ₪"]], fees:"",
+   dress:"בגדי מחול או אימון נוחים, שיער אסוף, בקבוק מים ומגבת. במחול מודרני ופילאטיס – יחפות, בשאר השיעורים – נעלי ספורט.", reg:[["הרשמה – מחול מודרני",REG.modern],["הרשמה – חיטוב, פילאטיס, היפ הופ",REG.women]] },
+ { id:"bereshit", t:"להקת בראשית", who:"נשים וגברים 30, 40, 50 פלוס", ph:4, img:"bereshit.jpg", text:"להקת מחול ישראלי ופולקלור, המשלבת בין המסורת של המחול הישראלי לבין יצירה עכשווית, בתלבושות ססגוניות, אנרגיה ישראלית סוחפת ואהבה גדולה לבמה. הלהקה מופיעה בפסטיבלים, באירועי תרבות ובבמות בארץ ובעולם.",
+   cls:[["חזרות",["שלישי 20:30–22:40 · הראשונים"]],["צוות",["כוריאוגרפיה וניהול אמנותי: קרן קליין תגר","עוזרת כוריאוגרפית: הילה הס","ניהול להקה ורקדנים: אילן כהן"]]],
+   price:[], fees:"הצטרפות ללהקה לאחר תיאום ופגישת היכרות.", dress:"", reg:[["לתיאום פגישת היכרות",REG.modern]] },
+ { id:"dmf", t:"Dance Me Free", who:"נשים וגברים בכל גיל", ph:2, img:"dmf.jpg", text:"אקסטטיק דאנס – מסע מוזיקלי של ריקוד חופשי, שחרור וחיבור לעצמך. ננוע בין קצבים משתנים, נשחרר מתחים, נתחבר לגוף ולרגע, ונאפשר לעצמנו פשוט להיות. אין צורך בניסיון קודם בריקוד, רק להגיע עם לב פתוח ורצון לזוז.",
+   cls:[["מתי",["סדנאות מיוחדות לאורך השנה, בהרשמה מראש","אפשר להזמין סדנה לאירועים"]]], price:[], fees:"", dress:"", reg:[] }
+];
+
+const TEAM = {
+ lead:[["קרן קליין תגר","מנהלת הסטודיו","keren.jpg"],["איילת בר-גיל","מנהלת המשרד","ayelet.jpg"],["יעל טולדנו","רכזת סטודיו","yael.jpg"]],
+ troupe:[["שקד רחום","מודרני","shaked.jpg"],["ענבר שורוק","בלט קלאסי","inbar.jpg"],["עידן טננבוים","מודרני ואקרודאנס","idan.jpg"],["עומרי משה","היפ הופ","omri.jpg"],["לירון אפרתי","היפ הופ","liron.jpg"]],
+ cls:[["תהל דיין","אקרודאנס","tahel.jpg"],["נועה פליישון","היפ הופ","noa.jpg"],["נגה אורן","יסודות מחול ואקרו־ג׳אז","noga.jpg"],["שירה מזרחי","היפ הופ","shira.jpg"]]
+};
+
+const MEDIA = [["תמונות מופע 1 · 2026","https://iditriechner.pic-time.com/L2yyFSDltIV6J"],["תמונות מופע 2 · 2026","https://iditriechner.pic-time.com/e9qQ8q6cu8JLi"],["תמונות מופע 3 · 2026","https://iditriechner.pic-time.com/wrj2ud5P8h3uP"],["סרטוני המופע · 2026","https://drive.google.com/drive/folders/1414S3Cq3r1AUTAHZPVMVCf7mpkzTWlWe?usp=sharing"],["פרסקו רוקדים רפרטואר · 2024","https://photos.app.goo.gl/aSXe2eURota6vM5x7"]];
+
+const RULES = ["ההרשמה לסטודיו היא לשנת פעילות מלאה, מספטמבר ועד יולי.","ההשתתפות בשיעורים מותנית בהשלמת ההרשמה, הסדרת התשלום ומילוי הטפסים הנדרשים.","פתיחת קבוצה מותנית במספר מינימלי של נרשמים, והנהלת הסטודיו רשאית לבצע שינויים במערכת השעות, בקבוצות ובצוות ההוראה בהתאם לצורך.","השיבוץ לקבוצות נעשה בהתאם לגיל, לרמת הריקוד ולשיקולים מקצועיים.","בקשות לביטול השתתפות או להעברה בין קבוצות יש להגיש בכתב למשרד בהתאם לנהלי הסטודיו.","במסלולי הלהקות והנבחרות נדרשת מחויבות מלאה להשתתפות בשיעורים, בחזרות, בהופעות ובפעילויות השונות.","במהלך השנה עשויות להתקיים הופעות, פסטיבלים, תחרויות ופעילויות העשרה, אשר עשויות להיות כרוכות בתשלום נוסף עבור תלבושות, הסעות ודמי השתתפות.","יש להגיע לשיעורים בזמן, בלבוש המתאים, עם שיער אסוף ובקבוק מים, ולפעול בהתאם לכללי ההתנהגות של הסטודיו.","כנהוג בתחום אומנויות הבמה והמחול, במהלך השנה ייתכן שיצולמו תמונות וסרטונים במסגרת פעילות הסטודיו, וייעשה בהם שימוש לצורכי תיעוד, פרסום ושיווק.","הרישום לסטודיו מהווה אישור לקריאת התקנון המלא ולהסכמה לכל הנהלים."];
+
+const $ = s => document.querySelector(s);
+const T = s => s.replace(/(\d{1,2}:\d{2})–(\d{1,2}:\d{2})/g, '<bdi dir="ltr">$1–$2</bdi>');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const remote = (file, alt, cls) => file ? `<img src="${CANVA + file}" alt="${esc(alt)}" loading="lazy" ${cls ? `class="${cls}"` : ""} onerror="this.remove()">` : "";
+
+/* menu + footer */
+const IMG = f => `<img class="bg" src="img/k/${f}" alt="" loading="lazy">`;
+$("#bento").innerHTML = `
+ <a class="tile ph w2" href="#programs" data-p="programs">${IMG("hero2.jpg")}<span></span><div class="ttl">חוגים ומסלולים</div></a>
+ <a class="tile ph" href="#schedule" data-p="schedule">${IMG("ig2.jpg")}<span></span><div class="ttl">מערכת שעות</div></a>
+ <a class="tile ph" href="#team" data-p="team">${IMG("troupes.jpg")}<span></span><div class="ttl">צוות</div></a>
+ <a class="tile ph" href="#about" data-p="about">${IMG("keren_letter.jpg").replace('class="bg"','class="bg" style="object-position:50% 30%"')}<span></span><div class="ttl">על הסטודיו</div></a>
+ <a class="tile ph" href="#liba" data-p="liba">${IMG("liba.jpg")}<span></span><div class="ttl">ליבה</div></a>
+ <a class="tile ph" href="#body" data-p="body">${IMG("kit_menu.jpg")}<span></span><div class="ttl">שפת הגוף</div></a>
+ <a class="tile ph" href="#media" data-p="media">${IMG("stage.jpg")}<span></span><div class="ttl">תמונות ווידאו</div></a>
+ <a class="tile ph w2" href="#contact" data-p="contact">${IMG("bereshit.jpg")}<span></span><div class="ttl">צרו קשר והרשמה</div></a>
+ <a class="tile ph w2" href="#rules" data-p="rules">${IMG("women.jpg")}<span></span><div class="ttl">תקנון ונהלים</div></a>`;
+document.querySelectorAll(".tile").forEach((t, i) => t.style.transitionDelay = (i * 35) + "ms");
+$("#footNav").innerHTML = PAGES.slice(1).map(([id, n]) => `<a href="#${id}">${esc(n)}</a>`).join("");
+
+/* home strip + programme list */
+const CAPS = [["programs-gan","קבוצות גן","גיל 4+","gan.jpg",4],["programs-kids","חוגים א׳–ז׳","היפ הופ · אקרו","kids.jpg",2],["programs-troupes","להקות מודרני","מסלול מקצועי","troupes.jpg",1],["programs-hiphop","נבחרות היפ הופ","מסלול מקצועי","hiphop.jpg",3],["programs-women","שיעורי נשים","מחול · חיטוב · פילאטיס","women.jpg",5],["programs-bereshit","להקת בראשית","מחול ישראלי ופולקלור","bereshit.jpg",4],["programs-dmf","Dance Me Free","אקסטטיק דאנס","dmf.jpg",2],["liba","ליבה","מתחם וולנס","liba.jpg",5],["body","שפת הגוף","ערכה ליצירת ריקוד","kit.jpg",3]];
+$("#caps").innerHTML = CAPS.map(([h, t, sub, f, ph]) => `<a class="cap ph-${ph}" href="#${h}">${f === "local" ? '<img class="rph" src="img/photo_open.jpg" alt="">' : f ? `<img class="rph" data-r="${f}" alt="">` : ""}<span class="nm">${esc(t)}<small>${esc(sub)}</small></span></a>`).join("");
+
+{ const c = $("#caps"), bar = $("#capsBar"), wrap = c.parentElement;
+  const upd = () => { const max = c.scrollWidth - c.clientWidth; const pos = Math.abs(c.scrollLeft); const frac = max > 0 ? pos / max : 1; const w = Math.max(18, c.clientWidth / c.scrollWidth * 100); bar.style.width = w + "%"; bar.style.marginRight = (frac * (100 - w)) + "%"; wrap.classList.toggle("end", frac > .98); };
+  c.addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); setTimeout(upd, 300); }
+document.querySelectorAll(".caps-head .arr").forEach(b => b.addEventListener("click", () => { const c = $("#caps"); c.scrollBy({ left: -Number(b.dataset.d) * c.clientWidth * 0.8, behavior: "smooth" }); }));
+
+/* programmes page */
+$("#programs").innerHTML = PROGRAMS.map((p, i) => `
+ <section class="prog" id="programs-${p.id}">
+  <button class="prog-head" aria-expanded="false" aria-controls="pb-${p.id}"><span class="ph-t"><h2>${esc(p.t)}</h2><span class="lab">${esc(p.who)}</span></span><span class="chev" aria-hidden="true"></span></button>
+  <div class="pimg ph-${p.ph}">${remote(p.img, p.t)}</div>
+  <div class="body" id="pb-${p.id}">
+   <p class="ov-text">${esc(p.text)}</p>
+   <div class="classes">${p.cls.map(([n, ls]) => `<div class="cls"><b>${esc(n)}</b><div class="tm">${ls.map(l => T(esc(l))).join("<br>")}</div></div>`).join("")}</div>
+   ${(p.price.length || p.fees || p.dress) ? `<div class="box">
+     ${p.price.length ? `<div><h4>מחירון חודשי</h4><ul>${p.price.map(([a, b]) => `<li><span>${esc(a)}</span><b>${esc(b)}</b></li>`).join("")}</ul></div>` : ""}
+     ${p.dress ? `<div><h4>לבוש</h4><p>${esc(p.dress)}</p></div>` : ""}
+     ${p.fees ? `<div class="full"><h4>חשוב לדעת</h4><p>${esc(p.fees)}</p></div>` : ""}
+   </div>` : ""}
+   <div class="actions">${p.reg.map(([n, u], k) => `<a class="btn${k ? " ghost" : ""}" href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join("")}<a class="btn ghost" href="#contact" data-interest="${esc(p.t)}">השארת פרטים</a></div>
+  </div>
+ </section>`).join("");
+/* drawers */
+const openProg = (id, scroll) => { document.querySelectorAll(".prog").forEach(p => { const on = p.id === id ? !p.classList.contains("open") || scroll : false; p.classList.toggle("open", on); p.querySelector(".prog-head").setAttribute("aria-expanded", on); }); };
+document.querySelectorAll(".prog-head").forEach(h => h.addEventListener("click", () => { const p = h.closest(".prog"); const was = p.classList.contains("open"); openProg(was ? "" : p.id, false); if (!was) setTimeout(() => p.scrollIntoView({ behavior: "smooth", block: "start" }), 60); }));
+
+/* places */
+const placesHTML = Object.values(BRANCHES).map(b => `<div class="place"><b>${esc(b.n)}</b><span>${esc(b.a)}, הוד השרון</span></div>`).join("");
+$("#places").innerHTML = placesHTML; $("#places2").innerHTML = placesHTML;
+
+/* team */
+const person = ([n, r, f]) => `<div class="pp"><div class="c"><span class="ini">${esc(n.trim()[0])}</span>${remote(f, n)}</div><b>${esc(n)}</b><span>${esc(r)}</span></div>`;
+$("#tLead").innerHTML = TEAM.lead.map(person).join("");
+$("#tTroupe").innerHTML = TEAM.troupe.map(person).join("");
+$("#tClass").innerHTML = TEAM.cls.map(person).join("");
+
+/* letter photo */
+document.querySelectorAll("img[data-r]").forEach(im => { im.onerror = () => { if (im.closest(".ig-grid")) { const sp = document.createElement("span"); sp.className = "ig-ph ph-" + (1 + [...im.parentElement.children].indexOf(im) % 5); im.replaceWith(sp); } else im.remove(); }; im.src = CANVA + im.dataset.r; });
+
+/* media + rules */
+$("#mediaLinks").innerHTML = MEDIA.map(([n, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join("");
+$("#rules").innerHTML = RULES.map(r => `<li>${esc(r)}</li>`).join("");
+
+/* schedule */
+let fB = "all", fA = "all";
+const chip = (grp, v, n, on) => `<button class="chip" data-g="${grp}" data-v="${v}" aria-pressed="${on}">${esc(n)}</button>`;
+$("#fBranch").insertAdjacentHTML("beforeend", chip("b", "all", "הכול", true) + ["r", "y", "b"].map(k => chip("b", k, BRANCHES[k].n, false)).join(""));
+$("#fAud").insertAdjacentHTML("beforeend", chip("a", "all", "הכול", true) + Object.entries(AUD).map(([k, [n, c]]) => `<button class="chip cc" data-g="a" data-v="${k}" aria-pressed="false" style="--cc:${c}">${esc(n)}</button>`).join(""));
+/* Google-Calendar-style grid: whole week on desktop, one day (tabs) on phones */
+const H0 = 16 * 60, H1 = 22 * 60 + 45;
+const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+const narrow = matchMedia("(max-width:820px)");
+let selDay = (() => { const d = new Date().getDay(); return d <= 4 ? d : 0; })();
+function lanes(items) {
+  const ev = items.map(s => ({ s, a: toMin(s[1]), b: toMin(s[2]) })).sort((x, y) => x.a - y.a || y.b - x.b);
+  let cluster = [], end = -1;
+  const flush = () => { const cols = []; cluster.forEach(e => { let c = cols.findIndex(t => t <= e.a); if (c < 0) { c = cols.length; cols.push(0); } cols[c] = e.b; e.col = c; }); cluster.forEach(e => e.n = cols.length); cluster = []; };
+  ev.forEach(e => { if (e.a >= end && cluster.length) flush(); cluster.push(e); end = Math.max(end, e.b); });
+  flush();
+  return ev;
+}
+function drawWeek() {
+  const ppm = narrow.matches ? Math.max(0.85, Math.min(1.1, (innerHeight - 540) / (H1 - H0))) : Math.max(0.78, Math.min(1.1, (innerHeight - 470) / (H1 - H0)));
+  const days = narrow.matches ? [selDay] : [0, 1, 2, 3, 4];
+  $("#dayTabs").innerHTML = DAYS.map((d, i) => `<button role="tab" aria-selected="${i === selDay}" data-d="${i}">${d}</button>`).join("");
+  const hours = []; for (let m = H0; m < H1; m += 60) hours.push(m);
+  const H = (H1 - H0) * ppm;
+  $("#cal").style.setProperty("--cols", days.length);
+  $("#cal").innerHTML = `<div class="cal-head"><span></span>${days.map(i => `<b>${DAYS[i]}</b>`).join("")}</div>
+   <div class="cal-body" style="height:${H}px">
+    <div class="cal-axis">${hours.map(m => `<span style="top:${(m - H0) * ppm}px">${String(m / 60).padStart(2, "0")}:00</span>`).join("")}</div>
+    ${hours.map(m => `<i class="hl" style="top:${(m - H0) * ppm}px"></i>`).join("")}
+    ${days.map(i => {
+      const items = S.filter(s => s[0] === i && (fB === "all" || s[6] === fB) && (fA === "all" || s[7] === fA));
+      return `<div class="cal-col">${lanes(items).map(e => {
+        const k = S.indexOf(e.s), h = (e.b - e.a) * ppm;
+        return `<button class="ev${h < 62 ? " sm" : ""}${h < 44 ? " xs" : ""}${e.n >= 3 ? " n3" : ""}${e.n >= 4 ? " n4" : ""}" data-k="${k}" style="top:${(e.a - H0) * ppm}px;height:${h - 3}px;right:calc(${e.col} * 100% / ${e.n});width:calc(100% / ${e.n} - 3px);background:${AUD[e.s[7]][1]}">
+          <b>${esc(e.s[3])}</b><span>${esc(e.s[4] || e.s[5])}</span></button>`;
+      }).join("") || ""}</div>`;
+    }).join("")}
+   </div>
+`;
+  $("#sheet").classList.remove("on");
+}
+$("#dayTabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; selDay = +b.dataset.d; drawWeek(); });
+$("#cal").addEventListener("click", e => {
+  const b = e.target.closest(".ev"); if (!b) return;
+  const s = S[+b.dataset.k], sh = $("#sheet");
+  sh.innerHTML = `<button class="x" aria-label="סגירה">✕</button><span class="dot" style="background:${AUD[s[7]][1]}"></span>
+   <div class="lab">${esc(DAYS[s[0]])} · <bdi dir="ltr">${s[1]}–${s[2]}</bdi></div><h3>${esc(s[3])}</h3>
+   <p>${esc([s[4], s[5]].filter(Boolean).join(" · "))}</p><p>${esc(BRANCHES[s[6]].n)} · ${esc(BRANCHES[s[6]].a)}</p>
+   <a class="btn" href="#contact" data-interest="">השארת פרטים</a>`;
+  sh.classList.add("on");
+});
+$("#sheet").addEventListener("click", e => { if (e.target.closest(".x")) $("#sheet").classList.remove("on"); });
+narrow.addEventListener("change", drawWeek);
+addEventListener("resize", () => { clearTimeout(window.__rz); window.__rz = setTimeout(drawWeek, 150); });
+document.querySelectorAll(".filters").forEach(f => f.addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  b.parentElement.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b));
+  if (b.dataset.g === "b") fB = b.dataset.v; else fA = b.dataset.v;
+  drawWeek();
+}));
+drawWeek();
+
+/* form select */
+$("#f-int").innerHTML = ["בחרו מסלול", ...PROGRAMS.map(p => p.t), "ליבה · מתחם וולנס", "תזונת ליבה", "ערכת שפת הגוף", "סדנת שפת הגוף", "משהו אחר"].map((t, i) => `<option${i ? "" : ' value=""'}>${esc(t)}</option>`).join("");
+let pendingInterest = "";
+document.addEventListener("click", e => { const a = e.target.closest("[data-interest]"); if (a) pendingInterest = a.dataset.interest; });
+
+/* card colours – the deck palette, restarting on every page */
+const PAL = ["#DBC7C1", "#DEF3E3", "#ECD7A2", "#CFCCAC", "#C8B391", "#D9CDE6"];
+document.querySelectorAll(".view").forEach(v => v.querySelectorAll(".row,.prog").forEach((r, i) => r.style.setProperty("--pc", PAL[i % PAL.length])));
+
+/* router */
+const menuBtn = $("#menuBtn");
+function setMenu(open) {
+  document.body.classList.toggle("menu-open", open);
+  menuBtn.setAttribute("aria-expanded", open);
+  $("#menuLbl").textContent = open ? "סגירה" : "תפריט";
+}
+menuBtn.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
+addEventListener("keydown", e => { if (e.key === "Escape") { setMenu(false); closeFs(); } });
+
+function route() {
+  const h = (location.hash || "#home").slice(1);
+  const page = h.startsWith("programs-") ? "programs" : (PAGES.some(p => p[0] === h) ? h : (h === "nutrition" ? "liba" : "home"));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + page));
+  document.querySelectorAll(".tile[data-p]").forEach(a => a.classList.toggle("on", a.dataset.p === page));
+  const v = $("#v-" + page); document.title = v.dataset.title;
+  document.querySelectorAll("video[data-src]").forEach(vd => { if (v.contains(vd)) { if (!vd.src) vd.src = vd.dataset.src; vd.play().catch(() => {}); } else vd.pause(); });
+  setMenu(false);
+  if (page === "contact" && pendingInterest) { const o = [...$("#f-int").options].find(o => o.text === pendingInterest); if (o) $("#f-int").value = o.value || o.text; pendingInterest = ""; }
+  if (h.startsWith("programs-")) openProg(h, true);
+  const target = h !== page ? document.getElementById(h) : null;
+  requestAnimationFrame(() => target ? target.scrollIntoView() : scrollTo(0, 0));
+}
+addEventListener("hashchange", route);
+document.addEventListener("click", e => { const a = e.target.closest('a[href="#home"]'); if (a && (location.hash === "#home" || !location.hash)) { e.preventDefault(); setMenu(false); scrollTo({ top: 0, behavior: "smooth" }); } });
+let navCount = 0; addEventListener("hashchange", () => navCount++);
+document.addEventListener("click", e => { const b = e.target.closest("[data-back]"); if (b && navCount > 0) { e.preventDefault(); history.back(); } });
+route();
+
+/* films */
+const fs = $("#fs"), fv = fs.querySelector("video");
+document.querySelectorAll(".film").forEach(f => f.addEventListener("click", () => { fv.src = f.dataset.v; fs.classList.add("on"); document.body.style.overflow = "hidden"; fv.play().catch(() => {}); }));
+function closeFs() { if (!fs.classList.contains("on")) return; fv.pause(); fv.removeAttribute("src"); fv.load(); fs.classList.remove("on"); document.body.style.overflow = ""; }
+fs.querySelector(".x").addEventListener("click", closeFs);
+fs.addEventListener("click", e => { if (e.target === fs) closeFs(); });
+
+/* form */
+const form = $("#form"), err = $("#err");
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const v = Object.fromEntries(new FormData(form)); err.textContent = "";
+  if (!v.name.trim()) { err.textContent = "נא למלא שם."; form.elements.name.focus(); return; }
+  if (v.phone.replace(/\D/g, "").length < 9) { err.textContent = "נא למלא מספר טלפון תקין."; form.elements.phone.focus(); return; }
+  if (v.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)) { err.textContent = "כתובת האימייל לא נראית תקינה."; form.elements.email.focus(); return; }
+  const btn = form.querySelector(".btn"); btn.disabled = true;
+  try {
+    if (LEAD_EMAIL) {
+      const r = await fetch("https://formsubmit.co/ajax/" + LEAD_EMAIL, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ שם: v.name, טלפון: v.phone, רוקד_ת: v.dancer || "-", אימייל: v.email || "-", מסלול: v.interest || "-", הודעה: v.message || "-", _subject: "פנייה חדשה מהאתר – סטודיו קרן אור", _template: "table", _captcha: "false" }) });
+      if (!r.ok) throw new Error(r.status);
+    }
+    form.classList.add("sent");
+  } catch (x) { err.textContent = "משהו השתבש. נסו שוב, או שלחו וואטסאפ למשרד."; btn.disabled = false; }
+});
+}
+</script>
+</body>
+</html>
