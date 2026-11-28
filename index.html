@@ -314,6 +314,7 @@ main{padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(va
 .deck b{display:block;font-weight:400;font-size:13px;margin-top:8px;white-space:nowrap}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:64px}
 .pair img{width:100%;border-radius:var(--r)}
+.pair+.pair{margin-top:16px}
 .hero-v{margin-top:64px}
 .hero-v.show{margin-top:56px}
 .hero-v video{border-radius:var(--r);width:100%;aspect-ratio:16/9;object-fit:cover;background:#1e1c1b}
@@ -624,7 +625,7 @@ footer a:hover{color:var(--ink)}
   .decks{overflow-x:auto;scroll-snap-type:x mandatory;margin:28px calc(-1*var(--pad)) 0;padding:0 var(--pad) 6px;scrollbar-width:none}
   .decks::-webkit-scrollbar{display:none}
   .deck,.decks:hover .deck,.decks .deck:hover{flex:0 0 44%;scroll-snap-align:start}
-  .pair{grid-template-columns:1fr;gap:10px;margin-top:32px}
+  .pair{grid-template-columns:1fr!important;gap:10px;margin-top:32px}.pair+.pair{margin-top:10px}
   .hero-v{margin:40px 0 0}.hero-v video{aspect-ratio:4/5;border-radius:18px}
   .films{overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--pad));padding:0 var(--pad);gap:12px;scrollbar-width:none}
   .films::-webkit-scrollbar{display:none}
@@ -846,6 +847,8 @@ footer a:hover{color:var(--ink)}
     </div>
   </section>
   <div class="pair"><img src="img/photo_stack.jpg" alt="ערכות שפת הגוף" loading="lazy"><img src="img/k/kit_menu.jpg" alt="הערכה פתוחה עם הקלפים והחוברת" loading="lazy" style="aspect-ratio:4/3;object-fit:cover"></div>
+  <div class="pair" style="grid-template-columns:1.333fr 1fr"><img src="img/body_boxes.jpg" alt="קופסאות ערכת שפת הגוף" loading="lazy"><img src="img/body_pile.jpg" alt="ערימת קופסאות שפת הגוף" loading="lazy"></div>
+  <div class="pair"><img src="img/body_booklet.jpg" alt="חוברת העבודה של שפת הגוף" loading="lazy"><img src="img/body_booklet_spread.jpg" alt="עמודים מתוך החוברת" loading="lazy"></div>
   <section class="row">
     <div class="lab">הערכה בתנועה</div>
     <div class="body"><div class="films">
