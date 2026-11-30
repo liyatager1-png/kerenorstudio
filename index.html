@@ -708,6 +708,11 @@ footer a:hover{color:var(--ink)}
   .prog+.prog{margin-top:12px}
   .ph-t{gap:4px}
 }
+
+/* liba: meta text right-aligned, label above value */
+#v-liba .meta div{display:block;text-align:right}
+#v-liba .meta dt{margin:0 0 4px}
+#v-liba .meta dd{text-align:right}
 </style>
 </head>
 <body>
@@ -861,20 +866,16 @@ footer a:hover{color:var(--ink)}
 <section class="view" id="v-liba" data-title="ליבה · מתחם וולנס">
   <a class="back" href="#home" data-back>→ חזרה</a>
   <div class="proj">
-    <p class="kicker">חדש · אולם השקמים</p>
+    <p class="kicker">חדש</p>
     <h1 class="p-title">ליבה – מתחם וולנס</h1>
-    <p class="p-sub">תנועה, כושר ואורח חיים · Movement • Fitness • Wellbeing</p>
+    <p class="p-sub">תנועה, כושר ואורח חיים · <bdi dir="ltr">Movement • Fitness • Wellbeing</bdi></p>
     <dl class="meta">
       <div><dt>אימונים וכושר</dt><dd>אימוני כוח · חיטוב וכושר · פילאטיס · יוגה</dd></div>
-      <div><dt>מחול ותנועה</dt><dd>מחול מודרני · Dance Me Free · אקסטטיק דאנס · ליין דאנס</dd></div>
+      <div><dt>מחול ותנועה</dt><dd>מחול מודרני · <bdi>Dance Me Free</bdi> · אקסטטיק דאנס · ליין דאנס</dd></div>
       <div><dt>תזונה ואורח חיים</dt><dd>מפגשי תזונה · ליווי מקצועי · סדנאות והרצאות</dd></div>
       <div><dt>Wellbeing</dt><dd>סאונד הילינג · ערבי ריקוד · ערבי שירה · אירועים מיוחדים</dd></div>
     </dl>
   </div>
-  <section class="row">
-    <div class="lab">המקום</div>
-    <div class="body"><p class="ov-text">אולם השקמים החדש, רחוב השקמים 31, הוד השרון.</p></div>
-  </section>
   <section class="row" id="nutrition">
     <div class="lab">תזונת ליבה</div>
     <div class="body txt">
@@ -1053,7 +1054,6 @@ const S = [
  [1,"18:15","19:45","נבחרת היפ הופ 3","כיתות ח׳–י״ב","עומרי משה","r","hh"],
  [1,"20:00","21:00","Dance & Strong","ריקוד וחיטוב לנשים","","r","women"],
  [1,"16:15","17:15","אקרו־ג׳אז","כיתות ג׳–ד׳","נגה אורן","y","kids"],
- [1,"17:15","18:00","יסודות מחול","קבוצת גן","נגה אורן","y","gan"],
  [1,"18:00","19:00","אקרו־ג׳אז","כיתות א׳–ב׳","נגה אורן","y","kids"],
  [1,"19:00","20:00","אקרו־ג׳אז","כיתות ה׳–ז׳","נגה אורן","y","kids"],
  // Tuesday
@@ -1089,10 +1089,10 @@ const DRESS_BALLET = "בגד בלט שחור עם כתפיות, גרביון ל�
 const DRESS_MODERN = "בגד בלט שחור עם כתפיות, גרביון לבן מפוצל בכף הרגל, יחפות, שיער אסוף לגולגול.";
 
 const PROGRAMS = [
- { id:"gan", t:"קבוצות גן", who:"גיל 4+", ph:4, img:"gan.jpg", text:"היכרות ראשונה עם עולם המחול: היפ הופ ויסודות מחול, באולם הירוק.",
-   cls:[["היפ הופ גן",["ראשון 17:15–18:00 · שירה מזרחי","רביעי 17:15–18:00 · נועה פליישון"]],["יסודות מחול גן",["שני 17:15–18:00 · נגה אורן"]]],
+ { id:"gan", t:"קבוצות גן", who:"גיל 4+", ph:4, img:"gan.jpg", text:"היכרות ראשונה עם עולם המחול דרך היפ הופ, באולם הירוק.",
+   cls:[["היפ הופ גן",["ראשון 17:15–18:00 · שירה מזרחי","רביעי 17:15–18:00 · נועה פליישון"]]],
    price:[["שיעור אחד בשבוע (45 דק׳)","260 ₪"],["שני שיעורים בשבוע","380 ₪"],["שלושה שיעורים בשבוע","582 ₪"]], fees:FEES,
-   dress:"היפ הופ: "+DRESS_HH+" יסודות מחול: "+DRESS_BASIC, reg:[["להרשמה",REG.kids]] },
+   dress:DRESS_HH, reg:[["להרשמה",REG.kids]] },
  { id:"kids", t:"חוגים א׳–ז׳", who:"כיתות א׳–ז׳", ph:2, img:"kids.jpg", text:"היפ הופ, אקרו־ג׳אז ואקרודאנס לפי שכבות גיל, באולם הירוק ובאולם בגין 1201. רקדניות מתאימות יוכלו להשתלב בהמשך בלהקה צעירה, בלהקת אנסמבל או בנבחרת היפ הופ, בהתאם לגיל, לרמה ולהתאמה המקצועית.",
    cls:[["היפ הופ",["א׳–ב׳: ראשון ורביעי 18:00–19:00","ג׳–ד׳: ראשון ורביעי 16:15–17:15","ה׳–ז׳: ראשון ורביעי 19:00–20:00","שירה מזרחי (ראשון), נועה פליישון (רביעי) · הירוק"]],
         ["אקרו־ג׳אז",["א׳–ב׳: שני 18:00–19:00","ג׳–ד׳: שני 16:15–17:15","ה׳–ז׳: שני 19:00–20:00","נגה אורן · הירוק"]],
@@ -1184,7 +1184,7 @@ const openProg = (id, scroll) => { document.querySelectorAll(".prog").forEach(p 
 document.querySelectorAll(".prog-head").forEach(h => h.addEventListener("click", () => { const p = h.closest(".prog"); const was = p.classList.contains("open"); openProg(was ? "" : p.id, false); if (!was) setTimeout(() => p.scrollIntoView({ behavior: "smooth", block: "start" }), 60); }));
 
 /* places */
-const placesHTML = Object.values(BRANCHES).map(b => `<div class="place"><b>${esc(b.n)}</b><span>${esc(b.a)}, הוד השרון</span></div>`).join("");
+const placesHTML = ["r", "y", "b"].map(k => BRANCHES[k]).map(b => `<div class="place"><b>${esc(b.n)}</b><span>${esc(b.a)}, הוד השרון</span></div>`).join("");
 $("#places").innerHTML = placesHTML; $("#places2").innerHTML = placesHTML;
 
 /* team */
