@@ -687,6 +687,12 @@ footer a:hover{color:var(--ink)}
 
 /* more room between the day tabs and the calendar on mobile */
 @media (max-width:820px){.cal-panel .daytabs,.view.compact .cal-panel .daytabs{margin-bottom:22px}}
+
+/* touch: the capsule in the middle of the strip gets the hover look */
+@media (hover:none){
+  .cap.on .rph,.cap:active .rph{transform:scale(1.05);filter:grayscale(.2)}
+  .cap .rph{transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .45s}
+}
 </style>
 </head>
 <body>
@@ -1286,6 +1292,23 @@ function closeFs() { if (!fs.classList.contains("on")) return; fv.pause(); fv.re
 fs.querySelector(".x").addEventListener("click", closeFs);
 fs.addEventListener("click", e => { if (e.target === fs) closeFs(); });
 
+/* capsules: highlight the one in the middle on touch screens */
+if (matchMedia("(hover:none)").matches) {
+  document.querySelectorAll(".caps").forEach(sc => {
+    let raf = 0;
+    const mark = () => {
+      raf = 0;
+      const r = sc.getBoundingClientRect(), mid = r.left + r.width / 2;
+      let best = null, bd = 1e9;
+      sc.querySelectorAll(".cap").forEach(c => { const b = c.getBoundingClientRect(), d = Math.abs(b.left + b.width / 2 - mid); if (d < bd) { bd = d; best = c; } });
+      sc.querySelectorAll(".cap.on").forEach(c => { if (c !== best) c.classList.remove("on"); });
+      if (best) best.classList.add("on");
+    };
+    sc.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(mark); }, { passive: true });
+    window.addEventListener("resize", () => { if (!raf) raf = requestAnimationFrame(mark); });
+    setTimeout(mark, 300);
+  });
+}
 /* deck explorer */
 {
 const DECKS=[
