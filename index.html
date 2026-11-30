@@ -713,6 +713,45 @@ footer a:hover{color:var(--ink)}
 #v-liba .meta div{display:block;text-align:right}
 #v-liba .meta dt{margin:0 0 4px}
 #v-liba .meta dd{text-align:right}
+
+/* new-program popup */
+.promo{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,8,8,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;transition:opacity .3s}
+.promo[hidden]{display:none}
+.promo.on{opacity:1}
+.promo-card{position:relative;width:min(520px,100%);max-height:calc(100dvh - 40px);overflow:auto;background:#F3EEE6;color:#1D1D1F;border-radius:28px;padding:22px 26px 26px;text-align:right;transform:translateY(18px) scale(.98);transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.promo.on .promo-card{transform:none}
+.promo-top{display:flex;align-items:center;justify-content:space-between}
+.promo-badge{display:inline-block;background:#1D1D1F;color:#F3EEE6;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700;letter-spacing:.03em}
+.promo-x{width:38px;height:38px;border-radius:50%;border:0;background:rgba(29,29,31,.08);color:#1D1D1F;font-size:24px;line-height:1;cursor:pointer}
+.promo-x:hover{background:rgba(29,29,31,.16)}
+.promo-logos{display:flex;align-items:center;justify-content:center;gap:18px;margin:16px 0 18px}
+.promo-logos img{height:56px;width:auto;object-fit:contain}
+.promo-logos img+span{width:1px;height:44px;background:rgba(29,29,31,.2)}
+.promo-logos img:last-child{height:50px}
+.promo h2{font-size:clamp(26px,5.4vw,34px);font-weight:700;line-height:1.12;text-align:center}
+.promo-sub{font-family:var(--sys);font-size:15px;color:#6b6460;text-align:center;margin-top:8px}
+.promo-weeks{display:table;margin:16px auto 0;background:#8C7B66;color:#fff;border-radius:999px;padding:8px 20px;font-size:16px;font-weight:700}
+.promo-list{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid rgba(29,29,31,.12)}
+.promo-list li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 2px;border-bottom:1px solid rgba(29,29,31,.12)}
+.promo-list b{font-size:16px;font-weight:700}
+.promo-list span{font-family:var(--sys);font-size:14px;color:#6b6460;text-align:left}
+.promo-times{display:flex;gap:8px;margin-top:16px}
+.promo-times span{flex:1;text-align:center;background:#fff;border-radius:14px;padding:10px 0;font-size:17px;font-weight:700}
+.promo-by{font-family:var(--sys);font-size:13px;color:#6b6460;text-align:center;margin-top:14px;line-height:1.5}
+.promo-cta{display:flex;gap:10px;margin-top:18px}
+.promo-cta .btn{flex:1;justify-content:center;text-align:center;background:#1D1D1F;color:#F3EEE6;border:1px solid #1D1D1F;border-radius:999px;padding:13px 10px;font-weight:700;font-size:15px}
+.promo-cta .btn.ghost{background:transparent;color:#1D1D1F}
+@media (max-width:520px){
+  .promo{padding:12px;align-items:flex-end}
+  .promo-card{padding:18px 18px 20px;border-radius:24px}
+  .promo-logos img{height:46px}.promo-logos img:last-child{height:42px}
+  .promo-list li{display:block;padding:10px 2px}
+  .promo-list b{display:block;font-size:15px}
+  .promo-list span{display:block;text-align:right;font-size:13px;margin-top:2px}
+  .promo-cta .btn{font-size:14px;white-space:nowrap;padding:12px 6px}
+  .promo-times span{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){.promo,.promo-card{transition:none}}
 </style>
 </head>
 <body>
@@ -1010,6 +1049,31 @@ footer a:hover{color:var(--ink)}
 
 <div class="fs" id="fs"><button class="x" aria-label="סגירה">✕</button><video controls playsinline></video></div>
 
+
+<!-- ===== NEW PROGRAM POPUP ===== -->
+<div class="promo" id="promo" role="dialog" aria-modal="true" aria-labelledby="promo-t" hidden>
+  <div class="promo-card">
+    <div class="promo-top">
+      <span class="promo-badge">חדש בסטודיו</span>
+      <button class="promo-x" type="button" aria-label="סגירה">×</button>
+    </div>
+    <div class="promo-logos"><img src="img/logo-tzuna.png" alt="תזונת ליבה"><span></span><img src="img/logo-dark.png" alt="קרן אור"></div>
+    <h2 id="promo-t">תכנית בריאות לנשים <bdi dir="ltr">40–60</bdi></h2>
+    <p class="promo-sub">תכנית חדשה וייחודית לנשים בגיל המעבר</p>
+    <div class="promo-weeks">8 שבועות ממוקדים</div>
+    <ul class="promo-list">
+      <li><b>שני אימונים בשבוע</b><span>כוח פונקציונלי · עם מאי ספדיה</span></li>
+      <li><b>הדרכה תזונתית</b><span>ממוקדת לנשים</span></li>
+      <li><b>ליווי אישי</b><span>וטיפול CBT</span></li>
+    </ul>
+    <div class="promo-times"><span>שלישי · 18:00</span><span>חמישי · 20:00</span></div>
+    <p class="promo-by">התכנית בהנחיית קרן קליין תגר, M.Ed קידום בריאות, ונשות מקצוע בתחום</p>
+    <div class="promo-cta">
+      <a class="btn" href="#contact" data-interest="תזונת ליבה" data-promo-close>להרשמה</a>
+      <a class="btn ghost" href="https://wa.me/972544998495?text=%D7%94%D7%99%D7%99%20%D7%A7%D7%A8%D7%9F%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%AA%D7%9B%D7%A0%D7%99%D7%AA%20%D7%AA%D7%96%D7%95%D7%A0%D7%AA%20%D7%9C%D7%99%D7%91%D7%94" target="_blank" rel="noopener">וואטסאפ לקרן</a>
+    </div>
+  </div>
+</div>
 <script>
 {
 /* ===== where the lead form goes =====
@@ -1311,6 +1375,18 @@ function closeFs() { if (!fs.classList.contains("on")) return; fv.pause(); fv.re
 fs.querySelector(".x").addEventListener("click", closeFs);
 fs.addEventListener("click", e => { if (e.target === fs) closeFs(); });
 
+/* new-program popup: once per visit, on the home page */
+{
+  const pm = document.getElementById("promo");
+  const KEY = "promo-tzuna-2026";
+  const close = () => { pm.classList.remove("on"); setTimeout(() => { pm.hidden = true; }, 300); try { sessionStorage.setItem(KEY, "1"); } catch (e) {} };
+  const open = () => { pm.hidden = false; requestAnimationFrame(() => pm.classList.add("on")); };
+  let seen = false; try { seen = !!sessionStorage.getItem(KEY); } catch (e) {}
+  if (pm && !seen && (!location.hash || location.hash === "#home")) setTimeout(() => { if (!location.hash || location.hash === "#home") open(); }, 1400);
+  pm.addEventListener("click", e => { if (e.target === pm || e.target.closest(".promo-x") || e.target.closest("[data-promo-close]")) close(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !pm.hidden) close(); });
+  window.openPromo = open;
+}
 /* hero reel: troupes teaser, then the Bereshit teaser, over and over */
 {
   const hv = document.getElementById("heroReel");
