@@ -667,6 +667,11 @@ footer a:hover{color:var(--ink)}
   .dk-cards{gap:10px;margin-top:20px}
   .dk-card{width:calc((100% - 20px)/3)}
 }
+
+/* how-to video */
+.howto video{display:block;width:100%;border-radius:14px;background:#EFE9DF}
+.howto .hv-v{display:none;max-width:420px;margin:0 auto}
+@media (max-width:820px){.howto .hv-h{display:none}.howto .hv-v{display:block}}
 </style>
 </head>
 <body>
@@ -877,6 +882,13 @@ footer a:hover{color:var(--ink)}
   <section class="row deck-row" style="--pc:#F3F1ED">
     <div class="lab">החפיסות</div>
     <div class="deck" id="deck"></div>
+  </section>
+  <section class="row howto-row" style="--pc:#F3F1ED">
+    <div class="lab">איך משתמשים בערכה</div>
+    <div class="howto">
+      <video class="hv-v" controls playsinline preload="metadata" poster="img/howto_v.jpg"><source src="video/howto_v.mp4" type="video/mp4"></video>
+      <video class="hv-h" controls playsinline preload="metadata" poster="img/howto_h.jpg"><source src="video/howto_h.mp4" type="video/mp4"></video>
+    </div>
   </section>
   <div class="pair"><img src="img/photo_stack.jpg" alt="ערכות שפת הגוף" loading="lazy"><img src="img/k/kit_menu.jpg" alt="הערכה פתוחה עם הקלפים והחוברת" loading="lazy" style="aspect-ratio:4/3;object-fit:cover"></div>
   <div class="pair" style="grid-template-columns:1.333fr 1fr"><img src="img/body_boxes.jpg" alt="קופסאות ערכת שפת הגוף" loading="lazy"><img src="img/body_pile.jpg" alt="ערימת קופסאות שפת הגוף" loading="lazy"></div>
@@ -1227,7 +1239,7 @@ document.addEventListener("click", e => { const a = e.target.closest("[data-inte
 
 /* card colours – the deck palette, restarting on every page */
 const PAL = ["#DBC7C1", "#DEF3E3", "#ECD7A2", "#CFCCAC", "#C8B391", "#D9CDE6"];
-document.querySelectorAll(".view").forEach(v => v.querySelectorAll(".row,.prog").forEach((r, i) => { if (!r.classList.contains("deck-row")) r.style.setProperty("--pc", PAL[i % PAL.length]); }));
+document.querySelectorAll(".view").forEach(v => v.querySelectorAll(".row,.prog").forEach((r, i) => { if (!r.classList.contains("deck-row") && !r.classList.contains("howto-row")) r.style.setProperty("--pc", PAL[i % PAL.length]); }));
 
 /* router */
 const menuBtn = $("#menuBtn");
