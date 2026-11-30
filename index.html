@@ -737,7 +737,7 @@ footer a:hover{color:var(--ink)}
   <div class="split one">
     <div class="sp"><img class="rph" data-r="hero_sq.jpg" alt="רקדנית הסטודיו"><div class="hero-q"><p class="quote">״אצלנו לא רק לומדים לרקוד. לומדים להאמין בעצמנו.״</p><p class="quote-by">סטודיו למחול · הוד השרון · שנת הפעילות ה־22</p></div></div>
   </div>
-  <div class="hero-v show"><video data-src="video/show.mp4" poster="img/k/poster_show.jpg" muted loop playsinline aria-label="מתוך מופע הסטודיו"></video></div>
+  <div class="hero-v show"><video id="heroReel" data-src="video/teaser.mp4" data-next="video/show.mp4" poster="img/k/poster_teaser.jpg" muted playsinline aria-label="טיזר הלהקות ולהקת בראשית"></video></div>
   </div>
   <section class="caps-wrap">
     <div class="caps-head"><div class="caps-title"><h2>המסלולים שלנו</h2><span>מגן ועד מבוגרים · בחרו מסלול</span></div></div>
@@ -1311,6 +1311,15 @@ function closeFs() { if (!fs.classList.contains("on")) return; fv.pause(); fv.re
 fs.querySelector(".x").addEventListener("click", closeFs);
 fs.addEventListener("click", e => { if (e.target === fs) closeFs(); });
 
+/* hero reel: troupes teaser, then the Bereshit teaser, over and over */
+{
+  const hv = document.getElementById("heroReel");
+  if (hv) hv.addEventListener("ended", () => {
+    const next = hv.dataset.next, cur = hv.dataset.src;
+    hv.dataset.src = next; hv.dataset.next = cur;
+    hv.src = next; hv.play().catch(() => {});
+  });
+}
 /* capsules: highlight the one in the middle on touch screens */
 if (matchMedia("(hover:none)").matches) {
   document.querySelectorAll(".caps").forEach(sc => {
