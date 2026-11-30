@@ -639,6 +639,34 @@ footer a:hover{color:var(--ink)}
   .links a{font-size:17px}
   footer{margin-top:72px}
 }
+
+/* deck explorer */
+.deck{text-align:center;color:#121214}
+.dk-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.dk-tabs button{border:1px solid transparent;border-radius:999px;padding:8px 18px;font:inherit;font-size:14px;font-weight:600;color:#121214;cursor:pointer;background:color-mix(in srgb,var(--dc) 55%,#fff);transition:background .2s,border-color .2s}
+.dk-tabs button:hover{background:var(--dc)}
+.dk-tabs button.on{background:var(--dc);border-color:#121214}
+.dk-pane{display:none}
+.dk-pane.on{display:block;animation:dkin .35s ease}
+@keyframes dkin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.dk-name{font-size:clamp(20px,2.2vw,26px);font-weight:600;margin-top:26px}
+.dk-desc{font-family:var(--sys);font-size:15px;opacity:.65;margin-top:6px}
+.dk-cards{display:flex;justify-content:center;gap:22px;margin-top:26px;perspective:1400px}
+.dk-card{width:min(240px,26vw);aspect-ratio:420/596;padding:0;border:0;background:none;cursor:pointer;border-radius:10px}
+.dk-card:focus-visible{outline:2px solid #121214;outline-offset:4px}
+.dk-card .in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.dk-card.flip .in{transform:rotateY(180deg)}
+.dk-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 12px 28px rgba(0,0,0,.14),0 2px 5px rgba(0,0,0,.06)}
+.dk-card img.f{transform:rotateY(180deg)}
+.dk-hint{font-size:12px;letter-spacing:.04em;opacity:.55;margin-top:22px}
+@media (prefers-reduced-motion:reduce){.dk-card .in{transition:none}.dk-pane.on{animation:none}}
+@media (max-width:820px){
+  .dk-tabs{max-width:330px;margin:0 auto}
+  .dk-tabs button{flex:0 0 calc((100% - 16px)/3);padding:8px 0;font-size:12.5px;white-space:nowrap}
+  .dk-name{margin-top:20px}.dk-desc{font-size:14px}
+  .dk-cards{gap:10px;margin-top:20px}
+  .dk-card{width:calc((100% - 20px)/3)}
+}
 </style>
 </head>
 <body>
@@ -843,8 +871,12 @@ footer a:hover{color:var(--ink)}
   <section class="row">
     <div class="lab">מה בקופסה</div>
     <div class="body">
-      <p class="txt">ארבע חפיסות קלפים המשמשות לשכבות עבודה, חוברת התומכת בתהליך יצירת ריקוד לפי שלבים, תנועתיים ומנטליים, ועשרות איורים המהווים השראה לתנועתיות צורנית.</p>
+      <p class="txt">חמש חפיסות קלפים המשמשות לשכבות עבודה, חוברת התומכת בתהליך יצירת ריקוד לפי שלבים, תנועתיים ומנטליים, ועשרות איורים המהווים השראה לתנועתיות צורנית.</p>
     </div>
+  </section>
+  <section class="row deck-row" style="--pc:#F3F1ED">
+    <div class="lab">החפיסות</div>
+    <div class="deck" id="deck"></div>
   </section>
   <div class="pair"><img src="img/photo_stack.jpg" alt="ערכות שפת הגוף" loading="lazy"><img src="img/k/kit_menu.jpg" alt="הערכה פתוחה עם הקלפים והחוברת" loading="lazy" style="aspect-ratio:4/3;object-fit:cover"></div>
   <div class="pair" style="grid-template-columns:1.333fr 1fr"><img src="img/body_boxes.jpg" alt="קופסאות ערכת שפת הגוף" loading="lazy"><img src="img/body_pile.jpg" alt="ערימת קופסאות שפת הגוף" loading="lazy"></div>
@@ -1195,7 +1227,7 @@ document.addEventListener("click", e => { const a = e.target.closest("[data-inte
 
 /* card colours – the deck palette, restarting on every page */
 const PAL = ["#DBC7C1", "#DEF3E3", "#ECD7A2", "#CFCCAC", "#C8B391", "#D9CDE6"];
-document.querySelectorAll(".view").forEach(v => v.querySelectorAll(".row,.prog").forEach((r, i) => r.style.setProperty("--pc", PAL[i % PAL.length])));
+document.querySelectorAll(".view").forEach(v => v.querySelectorAll(".row,.prog").forEach((r, i) => { if (!r.classList.contains("deck-row")) r.style.setProperty("--pc", PAL[i % PAL.length]); }));
 
 /* router */
 const menuBtn = $("#menuBtn");
@@ -1233,6 +1265,24 @@ function closeFs() { if (!fs.classList.contains("on")) return; fv.pause(); fv.re
 fs.querySelector(".x").addEventListener("click", closeFs);
 fs.addEventListener("click", e => { if (e.target === fs) closeFs(); });
 
+/* deck explorer */
+{
+const DECKS=[
+ {c:"#DAC7C1",n:"תנועה - הגוף ככלי",d:"שכבת התנועה הבסיסית: פעולות יומיומיות כמו הליכה, דחיפה ופתיחה.",k:["001","007","021"]},
+ {c:"#DEF3E4",n:"משמעות - כוונה ואיכות",d:"ה״איך״ של התנועה: רכות, כובד, זרימה, התנגדות.",k:["039","041","047"]},
+ {c:"#ECD7A2",n:"מבנה - כלים ומרחב",d:"כיוונים, גבהים, רצפים וצורה - כאן תנועה הופכת לריקוד.",k:["079","085","093"]},
+ {c:"#C7B390",n:"השראה - דימוי וביטוי",d:"ערימת הדמיון: ענף ברוח, טיפות גשם, אש, גלים.",k:["061","065","073"]},
+ {c:"#CFCCAB",n:"רגע אישי - חיבור פנימי",d:"חפיסה חמישית מיוחדת לחיבור רגשי ואישי.",k:["099","113"]}];
+const el=document.getElementById("deck");
+if(el){
+ el.innerHTML=`<div class="dk-tabs" role="tablist">${DECKS.map((d,i)=>`<button type="button" role="tab" aria-selected="${!i}" class="${i?'':'on'}" style="--dc:${d.c}">${d.n.split(' - ')[0]}</button>`).join('')}</div>`+
+  DECKS.map((d,i)=>`<div class="dk-pane ${i?'':'on'}" role="tabpanel"><p class="dk-name">${d.n.replace(' - ',' – ')}</p><p class="dk-desc">${d.d.replace(' - ',' – ')}</p><div class="dk-cards">${d.k.map(c=>`<button type="button" class="dk-card" aria-label="הפיכת קלף" aria-pressed="false"><span class="in"><img class="b" src="img/deck/c${c}b.jpg" alt="" loading="lazy"><img class="f" src="img/deck/c${c}f.jpg" alt="" loading="lazy"></span></button>`).join('')}</div></div>`).join('')+
+  `<p class="dk-hint">לחצו על קלף כדי להפוך אותו</p>`;
+ const t=[...el.querySelectorAll('.dk-tabs button')],p=[...el.querySelectorAll('.dk-pane')];
+ t.forEach((b,i)=>b.onclick=()=>{t.forEach((x,j)=>{x.classList.toggle('on',i===j);x.setAttribute('aria-selected',i===j)});p.forEach((x,j)=>x.classList.toggle('on',i===j));});
+ el.querySelectorAll('.dk-card').forEach(c=>c.onclick=()=>{c.setAttribute('aria-pressed',c.classList.toggle('flip'))});
+}
+}
 /* form */
 const form = $("#form"), err = $("#err");
 form.addEventListener("submit", async e => {
