@@ -16,7 +16,7 @@
 @font-face{font-family:"Tel Aviv";src:url(fonts/telaviv-light.woff2) format("woff2");font-weight:300;font-display:swap}
 @font-face{font-family:"Tel Aviv";src:url(fonts/telaviv-regular.woff2) format("woff2");font-weight:400 500;font-display:swap}
 @font-face{font-family:"Tel Aviv";src:url(fonts/telaviv-bold.woff2) format("woff2");font-weight:600 800;font-display:swap}
-:root{--bg:#0B0A0A;--ink:#F5F1EC;--muted:rgba(245,241,236,.58);--soft:#1A1817;--line:rgba(245,241,236,.85);--card:#151413;--pad:24px;--maxw:1464px;
+:root{--bg:#0B0A0A;--ink:#F5F1EC;--muted:rgba(245,241,236,.68);--soft:#1A1817;--line:rgba(245,241,236,.85);--card:#151413;--pad:24px;--maxw:1464px;
 --sys:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--font:"Tel Aviv",-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 --c1:#DBC7C1;--c2:#DEF3E3;--c3:#C8B391;--c4:#ECD7A2;--c5:#CFCCAC}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
@@ -372,7 +372,7 @@ footer a:hover{color:var(--ink)}
 
 /* ===== content cards: heading + text together, each on its own colour ===== */
 .row,.prog{display:block;margin-top:14px;border-radius:24px;padding:clamp(22px,3.2vw,44px);background:var(--pc,#DBC7C1);
-  --ink:#1D1D1F;--muted:rgba(29,29,31,.62);--line:rgba(29,29,31,.8);--bg:#F5F1EC;--soft:rgba(255,255,255,.4);--card:rgba(255,255,255,.42);color:var(--ink)}
+  --ink:#1D1D1F;--muted:rgba(29,29,31,.76);--line:rgba(29,29,31,.8);--bg:#F5F1EC;--soft:rgba(255,255,255,.4);--card:rgba(255,255,255,.42);color:var(--ink)}
 :not(.row):not(.prog)+.row,:not(.row):not(.prog)+.prog{margin-top:48px}
 .row>.lab{display:block;font-size:13px;letter-spacing:.03em;margin-bottom:14px;color:var(--muted)}
 .row>.body,.prog .body{max-width:none;justify-self:auto;width:auto}
@@ -443,7 +443,7 @@ footer a:hover{color:var(--ink)}
 .tt-icon{background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
 .tt-icon svg{filter:drop-shadow(-1.2px -1px 0 #25F4EE) drop-shadow(1.2px 1px 0 #FE2C55)}
 .soc-h{display:none}
-.fb-icon{background:#1877F2}
+.fb-icon{background:#1464D4}
 @media (max-width:620px){.ig-head{flex-direction:column;align-items:stretch}.soc-h{display:inline}.soc{flex-wrap:nowrap;width:100%}.soc .ig-icon{flex:1 1 0;justify-content:center;padding:0;height:44px;min-width:0}.soc .ig-icon bdi{display:none}.soc .ig-icon svg{width:22px;height:22px}}
 
 
@@ -658,7 +658,7 @@ footer a:hover{color:var(--ink)}
 .dk-card.flip .in{transform:rotateY(180deg)}
 .dk-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 12px 28px rgba(0,0,0,.14),0 2px 5px rgba(0,0,0,.06)}
 .dk-card img.f{transform:rotateY(180deg)}
-.dk-hint{font-size:12px;letter-spacing:.04em;opacity:.55;margin-top:22px}
+.dk-hint{font-size:12px;letter-spacing:.04em;opacity:.72;margin-top:22px}
 @media (prefers-reduced-motion:reduce){.dk-card .in{transition:none}.dk-pane.on{animation:none}}
 @media (max-width:820px){
   .dk-tabs{max-width:330px;margin:0 auto}
@@ -730,7 +730,7 @@ footer a:hover{color:var(--ink)}
 .promo-logos img:last-child{height:50px}
 .promo h2,.promo-page h2{font-size:clamp(26px,5.4vw,34px);font-weight:700;line-height:1.12;text-align:center}
 .promo-sub{font-family:var(--sys);font-size:15px;color:#6b6460;text-align:center;margin-top:8px}
-.promo-weeks{display:table;margin:16px auto 0;background:#8C7B66;color:#fff;border-radius:999px;padding:8px 20px;font-size:16px;font-weight:700}
+.promo-weeks{display:table;margin:16px auto 0;background:#776650;color:#fff;border-radius:999px;padding:8px 20px;font-size:16px;font-weight:700}
 .promo-list{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid rgba(29,29,31,.12)}
 .promo-list li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 2px;border-bottom:1px solid rgba(29,29,31,.12)}
 .promo-list b{font-size:16px;font-weight:700}
@@ -812,8 +812,18 @@ footer a:hover{color:var(--ink)}
 #v-costumes .cs-how div{background:#fff;color:#1D1D1F;border-radius:20px;padding:18px}
 #v-costumes .cs-how b{display:block;font-size:30px;color:#1D1D1F;line-height:1}
 #v-costumes .cs-how p{font-family:var(--sys);color:rgba(29,29,31,.65);font-size:14px;margin-top:8px}
-#v-costumes .im.multi{cursor:pointer}#v-costumes .dots{display:flex;gap:5px;justify-content:center;margin:2px 0 8px}#v-costumes .dots i{width:6px;height:6px;border-radius:50%;background:rgba(29,29,31,.2)}#v-costumes .dots i.on{background:#1D1D1F}#v-costumes .noimg{font-family:var(--sys);font-size:13px;color:rgba(29,29,31,.45)}
+#v-costumes .im.multi{cursor:pointer}#v-costumes .dots{display:flex;gap:5px;justify-content:center;margin:2px 0 8px}#v-costumes .dots i{width:6px;height:6px;border-radius:50%;background:rgba(29,29,31,.2)}#v-costumes .dots i.on{background:#1D1D1F}#v-costumes .noimg{font-family:var(--sys);font-size:13px;color:rgba(29,29,31,.7)}
 @media(max-width:700px){#v-costumes .cs-bar{padding-inline-start:16px;font-size:14px}#v-costumes .cs-bar span{white-space:nowrap}#v-costumes .cs-bar a{padding:0 14px;font-size:14px;flex:none}#v-costumes .cs-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#v-costumes .cc{min-height:240px;border-radius:18px}#v-costumes .cc img{max-height:140px}#v-costumes .cc .nm{font-size:15px}#v-costumes .cs-how{grid-template-columns:1fr}}
+
+/* ===== legal pages ===== */
+.privnote{font-family:var(--sys);font-size:13px;color:var(--muted);margin-top:14px;line-height:1.5}
+.legal{font-family:var(--sys);font-size:16px;line-height:1.7;max-width:70ch}
+.legal h2{font-family:inherit;font-size:17px;font-weight:700;margin:22px 0 6px}
+.legal h2:first-child{margin-top:0}
+.legal ul{padding-inline-start:20px;margin:6px 0}
+.legal li{margin:4px 0}
+.legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.legal .upd{font-size:13px;color:var(--muted);margin-top:22px}
 </style>
 </head>
 <body>
@@ -1109,6 +1119,7 @@ footer a:hover{color:var(--ink)}
         <div class="f wide"><label for="f-int">מה מעניין אתכם?</label><select id="f-int" name="interest"></select></div>
         <div class="f wide"><label for="f-msg">הודעה (לא חובה)</label><textarea id="f-msg" name="message"></textarea></div>
         <div class="send"><button class="btn" type="submit">שליחה</button><span class="err" id="err" role="alert"></span></div>
+        <p class="privnote">הפרטים ישמשו רק כדי לחזור אליכם בנוגע להרשמה, ונשלחים לתיבת המייל של משרד הסטודיו. <a class="u" href="#privacy">מדיניות פרטיות</a></p>
         <div class="done" aria-live="polite"><b>תודה!</b><span class="p-sub">קיבלנו את הפרטים, והמשרד יחזור אליכם בקרוב.</span></div>
       </form>
     </div>
@@ -1141,6 +1152,61 @@ footer a:hover{color:var(--ink)}
     <div class="body">
       <ol class="rules" id="rules"></ol>
       <a class="more u" href="https://docs.google.com/document/d/1FRfGK49smRBzWlQ-eMyAlutxDDU9Z35M/edit?usp=sharing" target="_blank" rel="noopener">לתקנון המלא</a>
+    </div>
+  </section>
+</section>
+
+<!-- ===== ACCESSIBILITY STATEMENT ===== -->
+<section class="view" id="v-access" data-title="הצהרת נגישות · קרן אור">
+  <a class="back" href="#home" data-back>→ חזרה</a>
+  <div class="proj"><p class="kicker">נגישות</p><h1 class="p-title">הצהרת נגישות</h1></div>
+  <section class="row cs-row" style="--pc:#F3F1ED">
+    <div class="lab">האתר</div>
+    <div class="body legal">
+      <p>סטודיו קרן אור למחול רואה חשיבות במתן שירות שוויוני לכל הגולשים, ופועל כדי שאתר kerenorstudio.co.il יהיה נגיש לאנשים עם מוגבלות, בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג־2013, ולתקן הישראלי 5568 ברמה AA ככל הניתן.</p>
+      <h2 class="lh">מה עשינו באתר</h2>
+      <ul>
+        <li>האתר בנוי בקוד תקני בעברית ומימין לשמאל, ומוצג כראוי במחשב, בטאבלט ובטלפון.</li>
+        <li>אפשר לנווט באתר באמצעות המקלדת, ורכיבים לחיצים מסומנים בבירור במעבר עליהם.</li>
+        <li>לתמונות יש טקסט חלופי, ולכפתורים ולשדות הטופס יש תוויות.</li>
+        <li>הטקסטים נבדקו לניגודיות צבעים מספקת.</li>
+        <li>אפשר להגדיל את התצוגה בדפדפן בלי שהתוכן יישבר.</li>
+        <li>אנימציות מצטמצמות כשבמכשיר מוגדרת העדפה להפחתת תנועה.</li>
+      </ul>
+      <h2 class="lh">מגבלות ידועות</h2>
+      <ul>
+        <li>לסרטוני ההופעות באתר אין כתוביות, כי אין בהם דיבור.</li>
+        <li>מערכת ההרשמה לחוגים, התקנון המלא וגלריות התמונות נמצאים באתרים חיצוניים, ונגישותם באחריות מפעיליהם.</li>
+      </ul>
+      <h2 class="lh">נתקלתם בבעיה?</h2>
+      <p>אם משהו באתר לא נגיש לכם, נשמח לשמוע ולתקן: קרן קליין תגר, טלפון <a href="tel:0544998495">054-4998495</a>, מייל <a href="mailto:officekostudio@gmail.com">officekostudio@gmail.com</a>. בפנייה כדאי לציין את העמוד ואת הבעיה.</p>
+      <h2 class="lh">נגישות הסטודיו והאולמות</h2>
+      <p>לפרטים על הסדרי הנגישות באולמות הפעילות, פנו אלינו בטלפון או במייל.</p>
+      <p class="upd">ההצהרה עודכנה בדצמבר 2026.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ===== PRIVACY POLICY ===== -->
+<section class="view" id="v-privacy" data-title="מדיניות פרטיות · קרן אור">
+  <a class="back" href="#home" data-back>→ חזרה</a>
+  <div class="proj"><p class="kicker">פרטיות</p><h1 class="p-title">מדיניות פרטיות</h1></div>
+  <section class="row cs-row" style="--pc:#F3F1ED">
+    <div class="lab">בקצרה</div>
+    <div class="body legal">
+      <h2 class="lh">אילו פרטים נאספים</h2>
+      <p>כשממלאים את טופס השארת הפרטים, נאספים הפרטים שהזנתם: שם, טלפון, ואם בחרתם למלא גם שם הרוקד או הרוקדת וגיל או כיתה, אימייל, המסלול שמעניין אתכם והודעה. אין חובה למסור פרטים, אבל בלי שם וטלפון לא נוכל לחזור אליכם.</p>
+      <h2 class="lh">למה הם משמשים</h2>
+      <p>רק כדי לחזור אליכם בנוגע להרשמה ולפעילות הסטודיו. איננו מוכרים או מעבירים את הפרטים לאחרים לצורכי שיווק.</p>
+      <h2 class="lh">איך הם נשלחים</h2>
+      <p>הטופס נשלח באמצעות שירות שליחת הטפסים FormSubmit אל תיבת המייל של משרד הסטודיו. כשפונים אלינו בוואטסאפ, ההודעה עוברת דרך וואטסאפ בהתאם לתנאים של השירות.</p>
+      <h2 class="lh">עוגיות ומעקב</h2>
+      <p>האתר אינו משתמש בעוגיות פרסום, בכלי סטטיסטיקה או בפיקסלים של רשתות חברתיות.</p>
+      <h2 class="lh">קישורים לאתרים אחרים</h2>
+      <p>מערכת ההרשמה לחוגים, הרשתות החברתיות וגלריות התמונות הם אתרים חיצוניים עם מדיניות פרטיות משלהם.</p>
+      <h2 class="lh">עיון, תיקון ומחיקה</h2>
+      <p>אפשר לבקש לעיין בפרטים שמסרתם, לתקן אותם או למחוק אותם: <a href="mailto:officekostudio@gmail.com">officekostudio@gmail.com</a> או <a href="tel:0544998495">054-4998495</a>.</p>
+      <p class="upd">המדיניות עודכנה בדצמבר 2026.</p>
     </div>
   </section>
 </section>
@@ -1191,7 +1257,7 @@ const CANVA = "img/k/";
 const REG = { kids: "https://cmptweb.com/Ts_Fml_Login.aspx?cid=6462486", begin: "https://cmptweb.com/Ts_Fml_Login.aspx?cid=6467289",
   troupes: "https://cmptweb.com/Ts_Fml_Login.aspx?cid=6462818", modern: "https://cmptweb.com/Ts_Fml_Login.aspx?cid=6466843", modernTeam: "https://cmptweb.com/Ts_Fml_RegisterToTeam.aspx?cid=6466843&ro=1", women: "https://cmptweb.com/Ts_Fml_Login.aspx?cid=6465961" };
 
-const PAGES = [["home","דף הבית"],["programs","חוגים ומסלולים"],["schedule","מערכת שעות"],["team","צוות"],["about","על הסטודיו"],["liba","ליבה · מתחם וולנס"],["body","ערכת שפת הגוף"],["media","תמונות ווידאו"],["contact","צרו קשר והרשמה"],["rules","תקנון ונהלים"],["costumes","תלבושות להשכרה"]];
+const PAGES = [["home","דף הבית"],["programs","חוגים ומסלולים"],["schedule","מערכת שעות"],["team","צוות"],["about","על הסטודיו"],["liba","ליבה · מתחם וולנס"],["body","ערכת שפת הגוף"],["media","תמונות ווידאו"],["contact","צרו קשר והרשמה"],["rules","תקנון ונהלים"],["costumes","תלבושות להשכרה"],["access","הצהרת נגישות"],["privacy","מדיניות פרטיות"]];
 
 const BRANCHES = {
   r: { n: "הראשונים", a: "פדויים 18" },
@@ -1421,7 +1487,7 @@ $("#cal").addEventListener("click", e => {
   const b = e.target.closest(".ev"); if (!b) return;
   const s = S[+b.dataset.k], sh = $("#sheet");
   sh.innerHTML = `<button class="x" aria-label="סגירה">✕</button><span class="dot" style="background:${AUD[s[7]][1]}"></span>
-   <div class="lab">${esc(DAYS[s[0]])} · <bdi dir="ltr">${s[1]}–${s[2]}</bdi></div><h3>${esc(s[3])}</h3>
+   <div class="lab">${esc(DAYS[s[0]])} · <bdi dir="ltr">${s[1]}–${s[2]}</bdi></div><h2 class="lh">${esc(s[3])}</h2>
    <p>${esc([s[4], s[5]].filter(Boolean).join(" · "))}</p><p>${esc(BRANCHES[s[6]].n)} · ${esc(BRANCHES[s[6]].a)}</p>
    <a class="btn" href="#contact" data-interest="">השארת פרטים</a>`;
   sh.classList.add("on");
