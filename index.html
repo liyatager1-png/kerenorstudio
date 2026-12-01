@@ -1503,7 +1503,7 @@ route();
   function bar() {
     const n = sel.size; document.getElementById("csBar").classList.toggle("off", !n);
     document.getElementById("csCnt").textContent = `${n} ${n === 1 ? "פריט נבחר" : "פריטים נבחרו"}`;
-    const msg = "שלום קרן, אני מעוניינת להשכיר תלבושות מסטודיו קרן אור:\n" + [...sel].map(i => `• ${D[i].n}${D[i].b ? ` (${box(D[i].b)})` : ""} – כמות: `).join("\n") + "\nתאריך האירוע: \nשם הסטודיו: ";
+    const msg = "שלום קרן, אני מעוניינת להשכיר תלבושות מסטודיו קרן אור:\n" + [...sel].map(i => `• ${D[i].n}${D[i].b ? ` (${box(D[i].b)})` : ""}\n   כמות: \n   לאיזה כיתות: \n   סגנון: `).join("\n") + "\nתאריך האירוע: \nשם הסטודיו: ";
     document.getElementById("csSend").href = "https://wa.me/972544998495?text=" + encodeURIComponent(msg);
   }
   caps.addEventListener("click", e => { const b = e.target.closest(".cs-cap"); if (!b) return; cat = cat === b.dataset.c ? "" : b.dataset.c; draw(); });
