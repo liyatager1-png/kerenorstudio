@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>סטודיו קרן אור · הוד השרון</title>
 <meta name="description" content="סטודיו קרן אור למחול, הוד השרון – חוגים, להקות, נבחרות היפ הופ, שיעורי נשים, להקת בראשית וערכת שפת הגוף.">
+<link rel="canonical" href="https://kerenorstudio.co.il/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="סטודיו קרן אור">
+<meta property="og:title" content="סטודיו קרן אור · הוד השרון">
+<meta property="og:description" content="סטודיו קרן אור למחול, הוד השרון – חוגים, להקות, נבחרות היפ הופ, שיעורי נשים, להקת בראשית וערכת שפת הגוף.">
+<meta property="og:url" content="https://kerenorstudio.co.il/">
+<meta property="og:image" content="https://kerenorstudio.co.il/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0A0A">
 <meta name="color-scheme" content="dark">
 <style>
@@ -1112,12 +1123,12 @@ footer a:hover{color:var(--ink)}
     <div class="lab">טופס</div>
     <div class="body">
       <form id="form" novalidate>
-        <div class="f"><label for="f-name">שם מלא</label><input id="f-name" name="name" autocomplete="name"></div>
-        <div class="f"><label for="f-phone">טלפון</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
-        <div class="f"><label for="f-dancer">שם הרוקד/ת וגיל או כיתה (לא חובה)</label><input id="f-dancer" name="dancer"></div>
-        <div class="f"><label for="f-email">אימייל (לא חובה)</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+        <div class="f"><label for="f-name">שם מלא</label><input id="f-name" name="name" maxlength="80" autocomplete="name"></div>
+        <div class="f"><label for="f-phone">טלפון</label><input id="f-phone" name="phone" maxlength="20" type="tel" autocomplete="tel" inputmode="tel"></div>
+        <div class="f"><label for="f-dancer">שם הרוקד/ת וגיל או כיתה (לא חובה)</label><input id="f-dancer" name="dancer" maxlength="100"></div>
+        <div class="f"><label for="f-email">אימייל (לא חובה)</label><input id="f-email" name="email" maxlength="120" type="email" autocomplete="email"></div>
         <div class="f wide"><label for="f-int">מה מעניין אתכם?</label><select id="f-int" name="interest"></select></div>
-        <div class="f wide"><label for="f-msg">הודעה (לא חובה)</label><textarea id="f-msg" name="message"></textarea></div>
+        <div class="f wide"><label for="f-msg">הודעה (לא חובה)</label><textarea id="f-msg" name="message" maxlength="1500"></textarea></div>
         <div class="send"><button class="btn" type="submit">שליחה</button><span class="err" id="err" role="alert"></span></div>
         <p class="privnote">הפרטים ישמשו רק כדי לחזור אליכם בנוגע להרשמה, ונשלחים לתיבת המייל של משרד הסטודיו. <a class="u" href="#privacy">מדיניות פרטיות</a></p>
         <div class="done" aria-live="polite"><b>תודה!</b><span class="p-sub">קיבלנו את הפרטים, והמשרד יחזור אליכם בקרוב.</span></div>
