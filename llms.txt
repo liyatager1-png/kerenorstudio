@@ -1,0 +1,22 @@
+# סטודיו קרן אור למחול
+
+> סטודיו למחול בהוד השרון בניהול קרן קליין תגר: חוגי מחול לילדים ולנוער, להקות ונבחרות, היפ הופ, שיעורי מחול לנשים, להקת בראשית למבוגרים, תכנית תזונת ליבה לנשים 40-60 וערכת הקלפים "שפת הגוף".
+
+האתר הוא עמוד אחד עם מדורים. כל הקישורים פותחים מדור בתוך https://kerenorstudio.co.il/
+
+## עמודים עיקריים
+- [חוגים ומסלולים](https://kerenorstudio.co.il/#programs): כל המסלולים, גילאים, מחירים ותלבושת
+- [מערכת שעות](https://kerenorstudio.co.il/#schedule): השיעורים לפי יום, סניף וגיל
+- [צוות](https://kerenorstudio.co.il/#team)
+- [על הסטודיו](https://kerenorstudio.co.il/#about)
+- [ליבה · מתחם וולנס](https://kerenorstudio.co.il/#liba)
+- [תזונת ליבה](https://kerenorstudio.co.il/#tzuna): תכנית בריאות לנשים 40-60
+- [ערכת שפת הגוף](https://kerenorstudio.co.il/#body): ערכת קלפים ליצירת ריקוד
+- [תלבושות להשכרה](https://kerenorstudio.co.il/#costumes): לסטודיואים ולמנהלות מחול
+- [צור קשר והרשמה](https://kerenorstudio.co.il/#contact)
+- [תקנון ונהלים](https://kerenorstudio.co.il/#rules)
+
+## יצירת קשר
+- מנהלת הסטודיו: קרן קליין תגר, 054-4998495
+- מייל המשרד: officekostudio@gmail.com
+- אינסטגרם: @kerenorstudio
