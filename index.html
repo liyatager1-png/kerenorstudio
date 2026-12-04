@@ -828,6 +828,8 @@ footer a:hover{color:var(--ink)}
 #v-costumes .im.multi{cursor:pointer}#v-costumes .dots{display:flex;gap:5px;justify-content:center;margin:2px 0 8px}#v-costumes .dots i{width:6px;height:6px;border-radius:50%;background:rgba(29,29,31,.2)}#v-costumes .dots i.on{background:#1D1D1F}#v-costumes .noimg{font-family:var(--sys);font-size:13px;color:rgba(29,29,31,.7)}
 @media(max-width:700px){#v-costumes .cs-bar{padding-inline-start:16px;font-size:14px}#v-costumes .cs-bar span{white-space:nowrap}#v-costumes .cs-bar a{padding:0 14px;font-size:14px;flex:none}#v-costumes .cs-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#v-costumes .cc{min-height:240px;border-radius:18px}#v-costumes .cc img{max-height:140px}#v-costumes .cc .nm{font-size:15px}#v-costumes .cs-how{grid-template-columns:1fr}}
 
+/* touch screens: filter chips at least 44px tall */
+@media (pointer:coarse){html .chip,html .view.compact .chip{height:40px;padding:0 12px;font-size:13px}}@media (pointer:coarse) and (max-width:375px){html .chip,html .view.compact .chip{padding:0 10px;font-size:12px}}
 /* ===== legal pages ===== */
 .privnote{font-family:var(--sys);font-size:13px;color:var(--muted);margin-top:14px;line-height:1.5}
 .legal{font-family:var(--sys);font-size:16px;line-height:1.7;max-width:70ch}
