@@ -871,9 +871,12 @@ form.wiz{display:block;max-width:640px}
 .wiz .send{margin-top:4px}
 .wiz .privnote{margin-top:26px}
 @media (prefers-reduced-motion:reduce){.wz-step.on{animation:none}.wz-bar i{transition:none}}
-footer{margin-top:56px;padding-top:16px;padding-bottom:24px;gap:8px 24px;align-items:center}
-footer nav{gap:6px 16px}
-@media(max-width:700px){footer{margin-top:40px;font-size:11px;flex-direction:column;align-items:flex-start}}
+footer{margin-top:56px;padding-top:0;padding-bottom:24px;display:block}
+footer .ft-g{display:flex;flex-wrap:wrap;gap:6px 18px;padding:14px 0;margin:0;border-bottom:1px solid var(--line)}
+footer .ft-g:last-child{border-bottom:0}
+footer .ft-pages a{color:var(--ink)}footer .ft-g a{flex:none}
+footer .ft-by{color:var(--muted)}
+@media(max-width:700px){footer{margin-top:40px;font-size:11px}footer .ft-g{padding:11px 0}footer .ft-pages{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;white-space:nowrap;margin-inline:calc(-1 * var(--pad));padding-inline:var(--pad)}footer .ft-pages::-webkit-scrollbar{display:none}}
 /* ===== legal pages ===== */
 .privnote{font-family:var(--sys);font-size:13px;color:var(--muted);margin-top:14px;line-height:1.5}
 .legal{font-family:var(--sys);font-size:16px;line-height:1.7;max-width:70ch}
@@ -1280,8 +1283,9 @@ footer nav{gap:6px 16px}
 </main>
 
 <footer>
-  <nav id="footNav" aria-label="קישורים נוספים"></nav>
-  <span>© 2026 סטודיו קרן אור · עיצוב: <a class="u" href="https://liyatager.com" target="_blank" rel="noopener">Liya Tager</a></span>
+  <nav class="ft-g ft-pages" id="footNav" aria-label="עמודי האתר"></nav>
+  <nav class="ft-g ft-legal" id="footLegal" aria-label="תקנון ומדיניות"></nav>
+  <p class="ft-g ft-by">© 2026 סטודיו קרן אור · עוצב על ידי <a class="u" href="https://liyatager.com" target="_blank" rel="noopener">לייה תגר</a></p>
 </footer>
 
 <div class="fs" id="fs"><button class="x" aria-label="סגירה">✕</button><video controls playsinline></video></div>
@@ -1458,7 +1462,9 @@ $("#bento").innerHTML = `
  <a class="tile ph" href="#rules" data-p="rules">${IMG("women.webp")}<span></span><div class="ttl">תקנון ונהלים</div></a>
  <a class="tile ph" href="#costumes" data-p="costumes">${IMG("../costumes/c202.webp").replace('class="bg"','class="bg" style="object-fit:contain;background:#F3F1ED;padding:12px"')}<span></span><div class="ttl">תלבושות להשכרה</div></a>`;
 document.querySelectorAll(".tile").forEach((t, i) => t.style.transitionDelay = (i * 35) + "ms");
-$("#footNav").innerHTML = PAGES.filter(([id]) => ["costumes", "rules", "access", "privacy"].includes(id)).map(([id, n]) => `<a href="#${id}">${esc(n)}</a>`).join("");
+{ const LEG = ["rules", "access", "privacy"], ln = ([id, n]) => `<a href="#${id}">${esc(n)}</a>`;
+  $("#footNav").innerHTML = PAGES.slice(1).filter(([id]) => !LEG.includes(id)).map(ln).join("");
+  $("#footLegal").innerHTML = PAGES.filter(([id]) => LEG.includes(id)).map(ln).join(""); }
 
 /* home strip + programme list */
 const CAPS = [["programs-gan","קבוצות גן","גיל 4+","gan.webp",4],["programs-kids","חוגים א׳–ז׳","היפ הופ · אקרו","kids.jpg",2],["programs-troupes","להקות מודרני","מסלול מקצועי","troupes.webp",1],["programs-hiphop","נבחרות היפ הופ","מסלול מקצועי","hiphop.webp",3],["programs-women","שיעורי נשים","מחול · חיטוב · פילאטיס","women.webp",5],["programs-bereshit","להקת בראשית","מחול ישראלי ופולקלור","bereshit.webp",4],["programs-dmf","Dance Me Free","אקסטטיק דאנס","dmf.jpg",2],["liba","ליבה","מתחם וולנס","liba.webp",5],["body","שפת הגוף","ערכה ליצירת ריקוד","kit.webp",3]];
