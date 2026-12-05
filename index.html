@@ -871,6 +871,9 @@ form.wiz{display:block;max-width:640px}
 .wiz .send{margin-top:4px}
 .wiz .privnote{margin-top:26px}
 @media (prefers-reduced-motion:reduce){.wz-step.on{animation:none}.wz-bar i{transition:none}}
+footer{margin-top:56px;padding-top:16px;padding-bottom:24px;gap:8px 24px;align-items:center}
+footer nav{gap:6px 16px}
+@media(max-width:700px){footer{margin-top:40px;font-size:11px;flex-direction:column;align-items:flex-start}}
 /* ===== legal pages ===== */
 .privnote{font-family:var(--sys);font-size:13px;color:var(--muted);margin-top:14px;line-height:1.5}
 .legal{font-family:var(--sys);font-size:16px;line-height:1.7;max-width:70ch}
@@ -1277,9 +1280,8 @@ form.wiz{display:block;max-width:640px}
 </main>
 
 <footer>
-  <span>© 2026 סטודיו קרן אור למחול · הוד השרון</span>
-  <nav id="footNav"></nav>
-  <span>עיצוב: <a class="u" href="https://liyatager.com" target="_blank" rel="noopener">Liya Tager</a></span>
+  <nav id="footNav" aria-label="קישורים נוספים"></nav>
+  <span>© 2026 סטודיו קרן אור · עיצוב: <a class="u" href="https://liyatager.com" target="_blank" rel="noopener">Liya Tager</a></span>
 </footer>
 
 <div class="fs" id="fs"><button class="x" aria-label="סגירה">✕</button><video controls playsinline></video></div>
@@ -1456,7 +1458,7 @@ $("#bento").innerHTML = `
  <a class="tile ph" href="#rules" data-p="rules">${IMG("women.webp")}<span></span><div class="ttl">תקנון ונהלים</div></a>
  <a class="tile ph" href="#costumes" data-p="costumes">${IMG("../costumes/c202.webp").replace('class="bg"','class="bg" style="object-fit:contain;background:#F3F1ED;padding:12px"')}<span></span><div class="ttl">תלבושות להשכרה</div></a>`;
 document.querySelectorAll(".tile").forEach((t, i) => t.style.transitionDelay = (i * 35) + "ms");
-$("#footNav").innerHTML = PAGES.slice(1).map(([id, n]) => `<a href="#${id}">${esc(n)}</a>`).join("");
+$("#footNav").innerHTML = PAGES.filter(([id]) => ["costumes", "rules", "access", "privacy"].includes(id)).map(([id, n]) => `<a href="#${id}">${esc(n)}</a>`).join("");
 
 /* home strip + programme list */
 const CAPS = [["programs-gan","קבוצות גן","גיל 4+","gan.webp",4],["programs-kids","חוגים א׳–ז׳","היפ הופ · אקרו","kids.jpg",2],["programs-troupes","להקות מודרני","מסלול מקצועי","troupes.webp",1],["programs-hiphop","נבחרות היפ הופ","מסלול מקצועי","hiphop.webp",3],["programs-women","שיעורי נשים","מחול · חיטוב · פילאטיס","women.webp",5],["programs-bereshit","להקת בראשית","מחול ישראלי ופולקלור","bereshit.webp",4],["programs-dmf","Dance Me Free","אקסטטיק דאנס","dmf.jpg",2],["liba","ליבה","מתחם וולנס","liba.webp",5],["body","שפת הגוף","ערכה ליצירת ריקוד","kit.webp",3]];
