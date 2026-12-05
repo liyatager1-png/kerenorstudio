@@ -838,16 +838,15 @@ footer a:hover{color:var(--ink)}
 /* contact: questionnaire fills the screen, extra info in quiet drawers */
 .wiz-row{min-height:calc(100svh - 120px);display:flex!important;flex-direction:column}
 .wiz-row .body{flex:1;display:flex;flex-direction:column;justify-content:flex-start;padding:clamp(8px,6vh,72px) 0 40px}.wiz-row form.wiz{margin-inline:auto;width:100%}@media(max-width:700px){.wiz-row .body{padding-top:4px}.wiz form.wiz,.wiz-row form.wiz{margin-top:8px}}
-.ct-more{margin:56px 0 10px;border-top:1px solid var(--line)}
+.ct-more{margin:14px 0 10px;background:#F3F1ED;color:#1D1D1F;border-radius:28px;padding:10px clamp(20px,3vw,36px);--ink:#1D1D1F;--muted:rgba(29,29,31,.72);--line:rgba(29,29,31,.14)}
 .drw{border-bottom:1px solid var(--line)}
-.drw summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;font-size:15px;color:var(--muted)}
+.drw:last-child{border-bottom:0}
+.drw summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;font-size:17px;font-weight:600;color:var(--ink)}
 .drw summary::-webkit-details-marker{display:none}
-.drw summary::after{content:"+";font-size:20px;line-height:1;transition:transform .25s}
-.drw[open] summary{color:var(--ink)}
+.drw summary::after{content:"+";font-size:22px;font-weight:400;line-height:1;color:var(--muted);transition:transform .25s}
 .drw[open] summary::after{transform:rotate(45deg)}
-.drw summary:hover{color:var(--ink)}
 .drw summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:6px}
-.drw-b{padding:4px 0 24px}
+.drw-b{padding:0 0 24px}
 .drw-p{font-family:var(--sys);font-size:15px;color:var(--muted)}
 .drw-p a{color:var(--ink)}
 /* ===== contact form: one question at a time ===== */
@@ -1165,7 +1164,6 @@ form.wiz{display:block;max-width:640px}
     <p class="p-sub">השאירו פרטים ונחזור אליכם, או הירשמו ישירות במערכת ההרשמה בעמוד המסלול.</p>
   </div>
   <section class="row wiz-row">
-    <div class="lab">טופס</div>
     <div class="body">
       <form id="form" class="wiz" novalidate>
         <div class="wz-top"><button type="button" class="wz-back" id="wzBack" aria-label="לשאלה הקודמת">→ הקודם</button><span class="wz-n" id="wzN" aria-live="polite"></span></div>
@@ -1208,7 +1206,7 @@ form.wiz{display:block;max-width:640px}
       <li><a href="https://www.facebook.com/kerenorstudio/" target="_blank" rel="noopener">Facebook</a></li>
       <li><a href="https://www.tiktok.com/@kerenorstudio" target="_blank" rel="noopener">TikTok</a></li>
     </ul></div></details>
-    <details class="drw"><summary>מנהלות סטודיו: השכרת תלבושות</summary><div class="drw-b"><p class="drw-p">תלבושות מההופעות שלנו להשכרה לסטודיואים אחרים. <a class="u" href="#costumes">למחסן התלבושות</a></p></div></details>
+    <details class="drw"><summary>השכרת תלבושות למנהלות</summary><div class="drw-b"><p class="drw-p">תלבושות מההופעות שלנו להשכרה לסטודיואים אחרים. <a class="u" href="#costumes">למחסן התלבושות</a></p></div></details>
   </section>
 </section>
 
