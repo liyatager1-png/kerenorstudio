@@ -830,6 +830,48 @@ footer a:hover{color:var(--ink)}
 
 /* touch screens: filter chips at least 44px tall */
 @media (pointer:coarse){html .chip,html .view.compact .chip{height:40px;padding:0 12px;font-size:13px}}@media (pointer:coarse) and (max-width:375px){html .chip,html .view.compact .chip{padding:0 10px;font-size:12px}}
+
+.hero-cta{display:inline-flex;align-items:center;gap:10px;margin-top:22px;height:48px;padding:0 22px;border-radius:999px;background:#F5F1EC;color:#0B0A0A;font-size:15px;font-weight:600;text-decoration:none;box-shadow:0 10px 30px -12px rgba(0,0,0,.6);transition:transform .2s;white-space:nowrap}
+@media(max-width:600px){.hero-cta .hc-l{display:none}.hero-cta{margin-top:16px;height:44px}}
+.hero-cta:hover{transform:translateY(-1px)}
+
+/* contact: questionnaire fills the screen, extra info in quiet drawers */
+.wiz-row{min-height:calc(100svh - 120px);display:flex!important;flex-direction:column}
+.wiz-row .body{flex:1;display:flex;flex-direction:column;justify-content:flex-start;padding:clamp(8px,6vh,72px) 0 40px}.wiz-row form.wiz{margin-inline:auto;width:100%}@media(max-width:700px){.wiz-row .body{padding-top:4px}.wiz form.wiz,.wiz-row form.wiz{margin-top:8px}}
+.ct-more{margin:56px 0 10px;border-top:1px solid var(--line)}
+.drw{border-bottom:1px solid var(--line)}
+.drw summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;font-size:15px;color:var(--muted)}
+.drw summary::-webkit-details-marker{display:none}
+.drw summary::after{content:"+";font-size:20px;line-height:1;transition:transform .25s}
+.drw[open] summary{color:var(--ink)}
+.drw[open] summary::after{transform:rotate(45deg)}
+.drw summary:hover{color:var(--ink)}
+.drw summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:6px}
+.drw-b{padding:4px 0 24px}
+.drw-p{font-family:var(--sys);font-size:15px;color:var(--muted)}
+.drw-p a{color:var(--ink)}
+/* ===== contact form: one question at a time ===== */
+form.wiz{display:block;max-width:640px}
+.wiz fieldset{border:0;padding:0;margin:0;min-width:0}
+.wz-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px}
+.wz-n{font-family:var(--sys);font-size:13px;color:var(--muted)}
+.wz-back{font-size:14px;color:var(--ink);border:1px solid var(--line);border-radius:999px;height:36px;padding:0 14px;visibility:hidden}
+.wz-back.on{visibility:visible}
+.wz-bar{height:3px;border-radius:3px;background:var(--line);margin:12px 0 26px;overflow:hidden}
+.wz-bar i{display:block;height:100%;width:25%;background:var(--ink);border-radius:3px;transition:width .35s cubic-bezier(.2,.7,.2,1)}
+.wz-step{display:none}
+.wz-step.on{display:block;animation:wzIn .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes wzIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wz-q{font-size:clamp(24px,3vw,32px);font-weight:700;line-height:1.15;margin-bottom:20px;padding:0}
+.wz-opts{display:flex;flex-wrap:wrap;gap:10px}
+.wz-o{min-height:46px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);font-size:15px;line-height:1.2;text-align:center;transition:background .2s,color .2s,border-color .2s}
+.wz-o:hover{border-color:var(--ink)}
+.wz-o.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.wiz .f{margin-bottom:22px}
+.wz-kid{margin-top:26px}
+.wiz .send{margin-top:4px}
+.wiz .privnote{margin-top:26px}
+@media (prefers-reduced-motion:reduce){.wz-step.on{animation:none}.wz-bar i{transition:none}}
 /* ===== legal pages ===== */
 .privnote{font-family:var(--sys);font-size:13px;color:var(--muted);margin-top:14px;line-height:1.5}
 .legal{font-family:var(--sys);font-size:16px;line-height:1.7;max-width:70ch}
@@ -862,7 +904,7 @@ footer a:hover{color:var(--ink)}
   <a class="newstrip" href="#tzuna"><span class="ns-badge">חדש</span><span class="ns-t"><span class="ns-l">תזונת ליבה · </span>תכנית בריאות לנשים <bdi dir="ltr">40-60</bdi></span><span class="ns-arr" aria-hidden="true">←</span></a>
   <div class="hero-pair">
   <div class="split one">
-    <div class="sp"><img loading="lazy" class="rph" data-r="hero_sq.jpg" alt="רקדנית הסטודיו"><div class="hero-q"><p class="quote">״אצלנו לא רק לומדים לרקוד. לומדים להאמין בעצמנו.״</p><p class="quote-by">סטודיו למחול · הוד השרון · שנת הפעילות ה־22</p></div></div>
+    <div class="sp"><img class="rph" data-r="hero_sq.jpg" alt="רקדנית הסטודיו"><div class="hero-q"><p class="quote">״אצלנו לא רק לומדים לרקוד. לומדים להאמין בעצמנו.״</p><p class="quote-by">סטודיו למחול · הוד השרון · שנת הפעילות ה־22</p><a class="hero-cta" href="#contact">השאירו פרטים<span class="hc-l"> ונחזור אליכם</span> <span aria-hidden="true">←</span></a></div></div>
   </div>
   <div class="hero-v show"><video id="heroReel" data-src="video/teaser.mp4" data-next="video/show.mp4" poster="img/k/poster_teaser.jpg" muted playsinline aria-label="טיזר הלהקות ולהקת בראשית"></video></div>
   </div>
@@ -1121,40 +1163,52 @@ footer a:hover{color:var(--ink)}
     <p class="kicker">צרו קשר</p>
     <h1 class="p-title">השארת פרטים להרשמה</h1>
     <p class="p-sub">השאירו פרטים ונחזור אליכם, או הירשמו ישירות במערכת ההרשמה בעמוד המסלול.</p>
-    <a class="newstrip cs-strip" href="#costumes"><span class="ns-badge">למנהלות</span><span class="ns-t">השכרת תלבושות<span class="ns-l"> מהמחסן של הסטודיו</span></span><span class="ns-arr" aria-hidden="true">←</span></a>
   </div>
-  <section class="row">
+  <section class="row wiz-row">
     <div class="lab">טופס</div>
     <div class="body">
-      <form id="form" novalidate>
-        <div class="f"><label for="f-name">שם מלא</label><input id="f-name" name="name" maxlength="80" autocomplete="name"></div>
-        <div class="f"><label for="f-phone">טלפון</label><input id="f-phone" name="phone" maxlength="20" type="tel" autocomplete="tel" inputmode="tel"></div>
-        <div class="f"><label for="f-dancer">שם הרוקד/ת וגיל או כיתה (לא חובה)</label><input id="f-dancer" name="dancer" maxlength="100"></div>
-        <div class="f"><label for="f-email">אימייל (לא חובה)</label><input id="f-email" name="email" maxlength="120" type="email" autocomplete="email"></div>
-        <div class="f wide"><label for="f-int">מה מעניין אתכם?</label><select id="f-int" name="interest"></select></div>
-        <div class="f wide"><label for="f-msg">הודעה (לא חובה)</label><textarea id="f-msg" name="message" maxlength="1500"></textarea></div>
-        <div class="send"><button class="btn" type="submit">שליחה</button><span class="err" id="err" role="alert"></span></div>
+      <form id="form" class="wiz" novalidate>
+        <div class="wz-top"><button type="button" class="wz-back" id="wzBack" aria-label="לשאלה הקודמת">→ הקודם</button><span class="wz-n" id="wzN" aria-live="polite"></span></div>
+        <div class="wz-bar" aria-hidden="true"><i id="wzBar"></i></div>
+        <fieldset class="wz-step on" data-s="1"><legend class="wz-q">מה מעניין אתכם?</legend>
+          <div class="wz-opts" id="wzInt"></div>
+          <select id="f-int" name="interest" hidden tabindex="-1" aria-hidden="true"></select>
+        </fieldset>
+        <fieldset class="wz-step" data-s="2"><legend class="wz-q">למי הפעילות?</legend>
+          <div class="wz-opts"><button type="button" class="wz-o" data-who="me">בשבילי</button><button type="button" class="wz-o" data-who="kid">בשביל ילד או ילדה</button></div>
+          <div class="wz-kid" hidden>
+            <div class="f"><label for="f-dancer">שם הרוקד/ת וגיל או כיתה</label><input id="f-dancer" name="dancer" maxlength="100"></div>
+            <button type="button" class="btn wz-next">המשך</button>
+          </div>
+        </fieldset>
+        <fieldset class="wz-step" data-s="3"><legend class="wz-q">איך נחזור אליכם?</legend>
+          <div class="f"><label for="f-name">שם מלא</label><input id="f-name" name="name" maxlength="80" autocomplete="name"></div>
+          <div class="f"><label for="f-phone">טלפון</label><input id="f-phone" name="phone" maxlength="20" type="tel" autocomplete="tel" inputmode="tel"></div>
+          <div class="send"><button type="button" class="btn wz-next">המשך</button><span class="err" id="err3" role="alert"></span></div>
+        </fieldset>
+        <fieldset class="wz-step" data-s="4"><legend class="wz-q">רוצים להוסיף משהו?</legend>
+          <div class="f"><label for="f-email">אימייל (לא חובה)</label><input id="f-email" name="email" maxlength="120" type="email" autocomplete="email"></div>
+          <div class="f"><label for="f-msg">הודעה (לא חובה)</label><textarea id="f-msg" name="message" maxlength="1500"></textarea></div>
+          <div class="send"><button class="btn" type="submit">שליחה</button><span class="err" id="err" role="alert"></span></div>
+        </fieldset>
         <p class="privnote">הפרטים ישמשו רק כדי לחזור אליכם בנוגע להרשמה, ונשלחים לתיבת המייל של משרד הסטודיו. <a class="u" href="#privacy">מדיניות פרטיות</a></p>
         <div class="done" aria-live="polite"><b>תודה!</b><span class="p-sub">קיבלנו את הפרטים, והמשרד יחזור אליכם בקרוב.</span></div>
       </form>
     </div>
   </section>
-  <section class="row">
-    <div class="lab">המשרד</div>
-    <div class="body"><div class="contact-grid">
+  <section class="ct-more" aria-label="פרטים נוספים">
+    <details class="drw"><summary>טלפונים ומייל של המשרד</summary><div class="drw-b"><div class="contact-grid">
       <div class="ct"><b>הרשמה ומשרד</b>איילת בר-גיל · <a href="https://wa.link/p7kfci" target="_blank" rel="noopener">054-5305232</a><br>יעל טולדנו · <a href="https://wa.link/c87tpp" target="_blank" rel="noopener">054-4226682</a></div>
       <div class="ct"><b>מייל משרד</b><a href="mailto:officekostudio@gmail.com">officekostudio@gmail.com</a></div>
       <div class="ct"><b>מנהלת הסטודיו</b>קרן קליין תגר · <a href="https://wa.me/972544998495" target="_blank" rel="noopener">054-4998495</a></div>
-    </div></div>
-  </section>
-  <section class="row"><div class="lab">האולמות</div><div class="body"><div class="places" id="places2"></div></div></section>
-  <section class="row">
-    <div class="lab">ברשתות</div>
-    <div class="body"><ul class="links">
+    </div></div></details>
+    <details class="drw"><summary>האולמות</summary><div class="drw-b"><div class="places" id="places2"></div></div></details>
+    <details class="drw"><summary>ברשתות</summary><div class="drw-b"><ul class="links">
       <li><a href="https://www.instagram.com/kerenorstudio" target="_blank" rel="noopener">Instagram · @kerenorstudio</a></li>
       <li><a href="https://www.facebook.com/kerenorstudio/" target="_blank" rel="noopener">Facebook</a></li>
       <li><a href="https://www.tiktok.com/@kerenorstudio" target="_blank" rel="noopener">TikTok</a></li>
-    </ul></div>
+    </ul></div></details>
+    <details class="drw"><summary>מנהלות סטודיו: השכרת תלבושות</summary><div class="drw-b"><p class="drw-p">תלבושות מההופעות שלנו להשכרה לסטודיואים אחרים. <a class="u" href="#costumes">למחסן התלבושות</a></p></div></details>
   </section>
 </section>
 
@@ -1548,7 +1602,7 @@ function route() {
   const v = $("#v-" + page); document.title = v.dataset.title;
   document.querySelectorAll("video[data-src]").forEach(vd => { if (!v.contains(vd)) vd.pause(); });
   setMenu(false);
-  if (page === "contact" && pendingInterest) { const o = [...$("#f-int").options].find(o => o.text === pendingInterest); if (o) $("#f-int").value = o.value || o.text; pendingInterest = ""; }
+  if (page === "contact" && pendingInterest) { const o = [...$("#f-int").options].find(o => o.text === pendingInterest); if (o) $("#f-int").value = o.value || o.text; pendingInterest = ""; if (typeof WZ !== "undefined") WZ.preset(); }
   if (h.startsWith("programs-")) openProg(h, true);
   const target = h !== page ? document.getElementById(h) : null;
   requestAnimationFrame(() => target ? target.scrollIntoView() : scrollTo(0, 0));
@@ -1665,6 +1719,43 @@ if(el){
 }
 /* form */
 const form = $("#form"), err = $("#err");
+/* contact wizard: one question at a time */
+var WZ = (() => {
+  const steps = [...form.querySelectorAll(".wz-step")], sel = $("#f-int"), back = $("#wzBack");
+  let cur = 1, hist = [];
+  function show(n, push = true) {
+    if (push && n !== cur) hist.push(cur);
+    cur = n;
+    steps.forEach(s => s.classList.toggle("on", +s.dataset.s === n));
+    $("#wzN").textContent = `שאלה ${n} מתוך 4`;
+    $("#wzBar").style.width = (n * 25) + "%";
+    back.classList.toggle("on", hist.length > 0);
+    const f = steps[n - 1].querySelector("input:not([hidden]), .wz-o.on, .wz-o");
+    if (push && f && form.getBoundingClientRect().top < innerHeight) f.focus({ preventScroll: true });
+  }
+  function opts() {
+    $("#wzInt").innerHTML = [...sel.options].slice(1).map(o => `<button type="button" class="wz-o${sel.value === (o.value || o.text) ? " on" : ""}" data-v="${o.value || o.text}">${o.text}</button>`).join("");
+  }
+  $("#wzInt").addEventListener("click", e => { const b = e.target.closest(".wz-o"); if (!b) return; sel.value = b.dataset.v; opts(); show(2); });
+  form.querySelector('[data-s="2"]').addEventListener("click", e => {
+    const b = e.target.closest(".wz-o"); if (!b) return;
+    form.querySelectorAll('[data-s="2"] .wz-o').forEach(x => x.classList.toggle("on", x === b));
+    const kid = b.dataset.who === "kid", box = form.querySelector(".wz-kid");
+    box.hidden = !kid;
+    if (kid) $("#f-dancer").focus(); else { $("#f-dancer").value = ""; show(3); }
+  });
+  form.querySelector('.wz-kid .wz-next').addEventListener("click", () => show(3));
+  form.querySelector('[data-s="3"] .wz-next').addEventListener("click", () => {
+    const e3 = $("#err3"); e3.textContent = "";
+    if (!$("#f-name").value.trim()) { e3.textContent = "נא למלא שם."; $("#f-name").focus(); return; }
+    if ($("#f-phone").value.replace(/\D/g, "").length < 9) { e3.textContent = "נא למלא מספר טלפון תקין."; $("#f-phone").focus(); return; }
+    show(4);
+  });
+  form.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName === "INPUT" && cur < 4) { e.preventDefault(); const nx = steps[cur - 1].querySelector(".wz-next"); nx && nx.click(); } });
+  back.addEventListener("click", () => { if (hist.length) show(hist.pop(), false); });
+  opts(); show(1, false);
+  return { preset() { opts(); if (sel.selectedIndex > 0) { hist = [1]; show(2, false); } } };
+})();
 form.addEventListener("submit", async e => {
   e.preventDefault();
   const v = Object.fromEntries(new FormData(form)); err.textContent = "";
