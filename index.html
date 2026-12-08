@@ -1667,10 +1667,11 @@ fs.addEventListener("click", e => { if (e.target === fs) closeFs(); });
 {
   const pm = document.getElementById("promo");
   const KEY = "promo-tzuna-2026";
+  const AUTO = false; /* paused for now: set to true to show the popup again */
   const close = () => { pm.classList.remove("on"); setTimeout(() => { pm.hidden = true; }, 300); try { sessionStorage.setItem(KEY, "1"); } catch (e) {} };
   const open = () => { pm.hidden = false; requestAnimationFrame(() => pm.classList.add("on")); };
   let seen = false; try { seen = !!sessionStorage.getItem(KEY); } catch (e) {}
-  if (pm && !seen && (!location.hash || location.hash === "#home")) setTimeout(() => { if (!location.hash || location.hash === "#home") open(); }, 1400);
+  if (AUTO && pm && !seen && (!location.hash || location.hash === "#home")) setTimeout(() => { if (!location.hash || location.hash === "#home") open(); }, 1400);
   pm.addEventListener("click", e => { if (e.target === pm || e.target.closest(".promo-x") || e.target.closest("[data-promo-close]")) close(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !pm.hidden) close(); });
   window.openPromo = open;
