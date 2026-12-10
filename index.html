@@ -1765,15 +1765,20 @@ form.addEventListener("submit", async e => {
   if (!v.name.trim()) { err.textContent = "נא למלא שם."; form.elements.name.focus(); return; }
   if (v.phone.replace(/\D/g, "").length < 9) { err.textContent = "נא למלא מספר טלפון תקין."; form.elements.phone.focus(); return; }
   if (v.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)) { err.textContent = "כתובת האימייל לא נראית תקינה."; form.elements.email.focus(); return; }
-  const btn = form.querySelector(".btn"); btn.disabled = true;
+  const btn = form.querySelector('button[type="submit"]'); btn.disabled = true; btn.textContent = "שולח…";
+  const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 15000);
   try {
     if (LEAD_EMAIL) {
-      const r = await fetch("https://formsubmit.co/ajax/" + LEAD_EMAIL, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+      const r = await fetch("https://formsubmit.co/ajax/" + LEAD_EMAIL, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, signal: ac.signal,
         body: JSON.stringify({ שם: v.name, טלפון: v.phone, רוקד_ת: v.dancer || "-", אימייל: v.email || "-", מסלול: v.interest || "-", הודעה: v.message || "-", _subject: "פנייה חדשה מהאתר – סטודיו קרן אור", _template: "table", _captcha: "false" }) });
       if (!r.ok) throw new Error(r.status);
     }
     form.classList.add("sent");
-  } catch (x) { err.textContent = "משהו השתבש. נסו שוב, או שלחו וואטסאפ למשרד."; btn.disabled = false; }
+  } catch (x) {
+    const wa = "https://wa.me/972544998495?text=" + encodeURIComponent(`שלום, אשמח לפרטים על ${v.interest || "הסטודיו"}.\nשם: ${v.name}\nטלפון: ${v.phone}${v.dancer ? "\nרוקד/ת: " + v.dancer : ""}${v.message ? "\n" + v.message : ""}`);
+    err.innerHTML = 'השליחה לא הצליחה. נסו שוב, או <a class="u" target="_blank" rel="noopener" href="' + wa + '">שלחו את הפרטים בוואטסאפ</a>.';
+    btn.disabled = false; btn.textContent = "שליחה";
+  } finally { clearTimeout(tm); }
 });
 }
 </script>
